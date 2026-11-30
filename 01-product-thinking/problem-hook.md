@@ -1,53 +1,31 @@
-# Problem Hook & Value Proposition: [StreamLine / RouteLogic / your initiative]
+# Problem Hook & Value Proposition (Module 1)
 
-> **Module 1 · ★ Deliverable 1.** Repo file `01-product-thinking/problem-hook.md` — part of your submission.
-> Do the lab in the **Module 1 · Exercise 2 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It becomes the **Problem, Value & Hypothesis** slide of your Module 6 final deck. (Your Module 1 · Exercise 1 discovery map lands in `strategic-map.md`.)
+## Responses
+- **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** RouteLogic
+- **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** The largest enterprise account may expand its competitor trial, while staff rely more on workarounds. If dispatchers and fleet coordinators find RouteLogic too slow or complicated, they may turn to the competitor or other tools to get daily work done.
 
-## 1. Chosen scenario
+RouteLogic may become less useful to frontline teams. Dispatchers and fleet coordinators could increasingly rely on simpler tools instead.
 
-**Path:** _StreamLine Spotlight (B2C) · RouteLogic Velocity (B2B) · my own initiative_
+RouteLogic could become a system for reporting and administration, rather than running live operations. It may keep its value for compliance and financial reporting, but lose its reputation as the fastest way to manage a fleet. 
 
-_One line on why you picked it._
+It may become harder to win users back. As staff get used to other tools, introducing improvements later could take more time and effort.
+- **Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:** The moment of misery is likely when a dispatcher needs to resolve an urgent delivery or routing issue, but RouteLogic makes it hard to see what’s happening or take action quickly.
 
-## 2. The strategic crisis
+They may leave the product to:
 
-_The big-picture business risk. If the company does nothing for 12 months, what happens to its market position?_
+- Use spreadsheets to organise or track work.
 
-> If we do nothing for 12 months, the company will…
+- Search Google Maps or another mapping tool to check routes and locations.
 
-## 3. The moment of misery
+- Call or message drivers and colleagues to confirm what is happening.
 
-_The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
+- Use the competitor if it offers a quicker way to manage live fleet operations.
+- **Problem hook, summarize the business risk and user pain into one urgent sentence.:** We must solve the risk of losing our place at the heart of fleet operations by addressing dispatchers’ need to leave RouteLogic for spreadsheets, maps or competitors to keep deliveries moving.
+- **Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:** For dispatchers and fleet coordinators, we will make live fleet operations quicker and simpler while keeping advanced enterprise tools available when needed, because frontline usage is falling and our largest enterprise account is trialling a competitor.
 
-> The user is currently forced to…
+## Cold-read your own hook
+- **Is the business risk high enough to justify a new initiative, a high-stakes threat, or a minor inconvenience?:** High-stakes threat. Falling frontline usage, a major enterprise account trialling a competitor, and board concern point to a risk of losing RouteLogic’s role in live operations, not merely a minor inconvenience. The urgency is credible, though the scale of the commercial impact still needs to be quantified.
+- **Is the moment of misery a systemic problem or just an edge case?:** The underlying problem appears systemic: frontline usage is declining, and the brief says extra complexity is making everyday work harder for the 95% who rely on RouteLogic daily.
 
-## 4. Problem hook
-
-_One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
-
-> We must solve [business risk] by addressing [user pain]…
-
-## 5. Value proposition
-
-_Who it's for, the new value, and why it's urgent to launch now._
-
-> For **[who]**, we will **[value]** because **[urgent why]**.
-
-## 6. Cold-read self-review
-
-_Read your hook back as a skeptical stakeholder. If you don't feel the urgency, that's your data._
-
-| Question | Your answer |
-|---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | _____ |
-| Is the moment of misery systemic, or just an edge case? | _____ |
-| Does the value proposition actually remove the obstacle? | _____ |
-
-## 7. Finalized hypothesis _(complete in Module 3)_
-
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
-
-## Link to full artifact
-
-_[link to your Problem Hook Builder export]_
+However, the specific moment of misery, leaving RouteLogic for spreadsheets, maps or a competitor, is still a hypothesis. Research is needed to confirm how often it happens and which tasks trigger it.
+- **Does the value proposition actually remove the obstacle you identified, or is it a generic feature?:** revised: For dispatchers and fleet coordinators, we will make it easier to spot and resolve live delivery issues in RouteLogic, because frontline usage is falling and our largest enterprise account is evaluating a competitor.
