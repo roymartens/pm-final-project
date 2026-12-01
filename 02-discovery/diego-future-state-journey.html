@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Diego Future-State Journey</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1117;color:#e6edf3;font:13px -apple-system,Segoe UI,sans-serif;padding:18px}
+h1{font-size:18px;margin:0 0 2px}
+.sub{color:#8b949e;margin:0 0 16px}
+.line{position:relative;height:44px;margin:0 0 0}
+.line:before{content:"";position:absolute;left:4%;right:4%;top:20px;height:4px;background:linear-gradient(90deg,#58a6ff,#3fb950,#d29922,#a371f7);border-radius:2px}
+.dots{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.dot{display:flex;justify-content:center}
+.dot span{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#0d1117;border:4px solid #0d1117}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:#161b22;border:1px solid #30363d;border-top:4px solid var(--c);border-radius:10px;padding:12px}
+.card h2{margin:0 0 8px;font-size:14px;color:var(--c)}
+.f{margin:0 0 9px}
+.f b{display:block;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#8b949e;margin-bottom:2px}
+.f i{color:var(--c);font-style:normal;font-weight:700}
+.adv{margin-top:16px;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:12px 14px}
+.adv h2{margin:0 0 8px;font-size:14px}
+.adv ol{margin:0;padding-left:20px}.adv li{margin:4px 0}
+.adv i{color:#3fb950;font-style:normal;font-weight:700}
+</style></head><body>
+<h1>Diego's Future-State Journey: RouteLogic Velocity</h1>
+<p class="sub">Persona: 3-year delivery driver, hands full, doing dozens of stops a day. Goal: mark each stop delivered and start the next, without breaking flow.</p>
+<div class="line"></div>
+<div class="dots" style="margin-top:-44px;margin-bottom:6px">
+ <div class="dot"><span style="background:#58a6ff">1</span></div>
+ <div class="dot"><span style="background:#3fb950">2</span></div>
+ <div class="dot"><span style="background:#d29922">3</span></div>
+ <div class="dot"><span style="background:#a371f7">4</span></div>
+</div>
+<div class="grid">
+ <div class="card" style="--c:#58a6ff"><h2>1. Start the Route</h2>
+  <p class="f"><b>User action</b>Opens app, taps pinned Start Route <i>→</i> route begins in one tap.</p>
+  <p class="f"><b>Internal state</b>Feels calm and ready <i>→</i> attention stays on the road, not menus.</p>
+  <p class="f"><b>Pain point addressed</b>Start Route buried 2–3 levels deep (BUG-2079) <i>→</i> now pinned on home screen.</p></div>
+ <div class="card" style="--c:#3fb950"><h2>2. Stay in Sync En Route</h2>
+  <p class="f"><b>User action</b>Gets push on reassignment, taps Acknowledge <i>→</i> never follows a stale route.</p>
+  <p class="f"><b>Internal state</b>Feels informed and in control <i>→</i> trusts the app over WhatsApp.</p>
+  <p class="f"><b>Pain point addressed</b>8–15 min reassignment lag (BUG-2044) <i>→</i> delivered in under five seconds.</p></div>
+ <div class="card" style="--c:#d29922"><h2>3. Deliver at the Doorstep</h2>
+  <p class="f"><b>User action</b>Hands over package, taps once <i>→</i> stop closes, photo and time attached.</p>
+  <p class="f"><b>Internal state</b>Hands full and rushed <i>→</i> one thumb, one tap, with undo if wrong.</p>
+  <p class="f"><b>Pain point addressed</b>Three taps across three screens (BUG-2055) <i>→</i> single-tap completion.</p></div>
+ <div class="card" style="--c:#a371f7"><h2>4. Recover and Move On</h2>
+  <p class="f"><b>User action</b>Enters dead zone, photo queues and retries <i>→</i> proof uploads without retakes.</p>
+  <p class="f"><b>Internal state</b>Sees "saved, syncing" <i>→</i> moves on, confident nothing is lost.</p>
+  <p class="f"><b>Pain point addressed</b>Silent upload failures, blank offline route, crashes (BUG-2061/2050/2031) <i>→</i> nothing lost.</p></div>
+</div>
+<div class="adv"><h2>3 Competitive Advantages over the Manual Workaround (texting, paper)</h2>
+<ol>
+ <li>One tap updates driver, board and record <i>→</i> no double entry.</li>
+ <li>Photo and timestamp attach automatically <i>→</i> audit-ready proof a text can't give.</li>
+ <li>Dispatcher sees completion in seconds <i>→</i> no human relay, no stale board.</li>
+</ol></div>
+</body></html>
