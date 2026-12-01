@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>RouteLogic Velocity Strategy Map</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font:13px -apple-system,Segoe UI,sans-serif}
+h1{font-size:16px;margin:14px 18px 2px}
+p.sub{margin:0 18px 8px;color:#8b949e}
+svg{display:block;width:100%;height:auto}
+.band{fill:#161b22;stroke:#21262d}
+.lbl{fill:#8b949e;font-weight:700;font-size:12px;letter-spacing:.08em}
+.t{font-weight:700;font-size:12px;fill:#fff}
+.k{font-size:10.5px;fill:#c9d1d9}
+.tension{stroke:#f85149;stroke-width:2.5;stroke-dasharray:6 3}
+.flag{fill:#f85149;font-size:10px;font-weight:700}
+</style></head><body>
+<h1>RouteLogic Velocity: Strategy Map</h1>
+<p class="sub">For dispatchers and fleet coordinators: make it easier to spot and resolve live delivery issues, while keeping enterprise depth available. Arrows show cause → effect. <span style="color:#f85149">Dashed red = strategic tension.</span></p>
+<svg id="s" viewBox="0 0 1400 780"></svg>
+<script>
+const W=1400,LX=150,BH=190,TOP=10;
+const layers=[
+ {n:"FINANCIAL",c:"#d29922"},
+ {n:"CUSTOMER",c:"#58a6ff"},
+ {n:"INTERNAL PROCESSES",c:"#3fb950"},
+ {n:"LEARNING & GROWTH",c:"#a371f7"}];
+// id,layer,title,KPI,tension
+const N=[
+ ["F1",0,"Protect largest-account renewal","KPI: renewal won; trial converted"],
+ ["F2",0,"Grow frontline-seat revenue","KPI: active frontline seats, ARR",1],
+ ["F3",0,"Defend enterprise suite value","KPI: enterprise retention, upsell"],
+ ["C1",1,"Dispatchers resolve live issues faster","KPI: time-to-resolve exception"],
+ ["C2",1,"Drivers finish core actions in seconds","KPI: taps & secs to Start / Deliver"],
+ ["C3",1,"RouteLogic is the single source of truth","KPI: workaround rate (paper, chat)"],
+ ["C4",1,"Admins keep full enterprise capability","KPI: admin CSAT, zero feature loss"],
+ ["P1",2,"Make core actions one tap","Fixes BUG-2055 / 2079"],
+ ["P2",2,"Real-time sync with acknowledgement","Fixes BUG-2044 / 2072; p95 <5s"],
+ ["P3",2,"Crash-proof, offline-first app","Fixes BUG-2031 / 2050 / 2061"],
+ ["P4",2,"Role-based Velocity mode (hide, don't delete)","Enterprise modules opt-in",1],
+ ["P5",2,"Capture local routing knowledge","Saved overrides; BUG-2068"],
+ ["L1",3,"Instrument usage & workarounds","Validate the '5%' claim"],
+ ["L2",3,"Build offline-first, event-driven platform","Sync + local data layer"],
+ ["L3",3,"Govern feature growth (one in, one out)","Prune / hide policy",1],
+ ["L4",3,"Run continuous frontline research","Ride-alongs, per-segment"]];
+const E=[
+ ["L1","P4"],["L1","P1"],["L2","P2"],["L2","P3"],["L3","P4"],["L4","P5"],["L4","P1"],
+ ["P1","C2"],["P3","C2"],["P3","C3"],["P2","C1"],["P2","C3"],["P5","C1"],["P4","C2"],["P4","C4"],
+ ["C1","F1"],["C2","F1"],["C3","F1"],["C2","F2"],["C3","F2"],["C4","F3"]];
+const ns="http://www.w3.org/2000/svg",svg=document.getElementById("s");
+const el=(n,a,t)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;svg.appendChild(e);return e};
+const defs=el("defs",{});
+defs.innerHTML='<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8b949e"/></marker>';
+layers.forEach((l,i)=>{
+ el("rect",{x:10,y:TOP+i*BH,width:W-20,height:BH-8,rx:10,class:"band"});
+ el("rect",{x:10,y:TOP+i*BH,width:8,height:BH-8,rx:4,fill:l.c});
+ const t=el("text",{x:30,y:TOP+i*BH+BH/2,class:"lbl",transform:`rotate(-90 30 ${TOP+i*BH+BH/2})`,"text-anchor":"middle"},l.n);
+});
+const NW=210,NH=72,pos={};
+layers.forEach((l,i)=>{
+ const ns_=N.filter(n=>n[1]===i),gap=(W-LX-40-ns_.length*NW)/(ns_.length+1)||0;
+ ns_.forEach((n,j)=>{pos[n[0]]={x:LX+gap*(j+1)+NW*j,y:TOP+i*BH+(BH-8-NH)/2}});
+});
+// edges first (under nodes)
+E.forEach(([a,b])=>{
+ const A=pos[a],B=pos[b],x1=A.x+NW/2,y1=A.y,x2=B.x+NW/2,y2=B.y+NH+2,m=(y1+y2)/2;
+ el("path",{d:`M${x1},${y1} C${x1},${m} ${x2},${m} ${x2},${y2}`,fill:"none",stroke:"#8b949e","stroke-width":1.4,opacity:.55,"marker-end":"url(#a)"});
+});
+N.forEach(n=>{
+ const p=pos[n[0]],c=layers[n[1]].c;
+ el("rect",{x:p.x,y:p.y,width:NW,height:NH,rx:12,fill:c,"fill-opacity":.18,stroke:c,"stroke-width":1.6,class:n[4]?"tension":""});
+ if(n[4])el("rect",{x:p.x,y:p.y,width:NW,height:NH,rx:12,fill:"none",class:"tension"});
+ const words=n[2].split(" "),lines=[""];
+ words.forEach(w=>{const L=lines[lines.length-1];if((L+" "+w).length>27&&L)lines.push(w);else lines[lines.length-1]=(L?L+" ":"")+w});
+ lines.forEach((ln,i)=>el("text",{x:p.x+NW/2,y:p.y+18+i*14,"text-anchor":"middle",class:"t"},ln));
+ el("text",{x:p.x+NW/2,y:p.y+NH-8,"text-anchor":"middle",class:"k"},n[3]);
+ if(n[4])el("text",{x:p.x+NW-6,y:p.y-4,"text-anchor":"end",class:"flag"},"⚡ tension");
+});
+</script></body></html>
