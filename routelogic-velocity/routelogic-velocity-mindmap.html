@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>RouteLogic Velocity Mindmap</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font:13px -apple-system,Segoe UI,sans-serif}
+h1{font-size:15px;margin:12px 16px;color:#8b949e;font-weight:600}
+svg{display:block}
+.leaf{fill:#161b22;stroke:#30363d}
+.leaf.tension{stroke:#f85149;fill:#2a1517}
+text{fill:#e6edf3;font-size:12px}
+.bt{font-weight:700;font-size:13px;fill:#0d1117}
+.rt{font-weight:700;font-size:15px;fill:#fff}
+.legend{fill:#8b949e;font-size:11px}
+</style></head><body>
+<h1>RouteLogic Velocity: brainstorm mindmap &nbsp;<span style="color:#f85149">■ red = strategic tension to debate</span></h1>
+<svg id="s"></svg>
+<script>
+const T=[
+["1 Jobs-to-be-done","#58a6ff",[
+ "D: start route in 1 action","D: complete stop w/ proof, hands full","D: report failed delivery fast",
+ "X: see true fleet state","X: reassign & confirm receipt","X: spot at-risk stops early",
+ "M: prove SLA, keep adoption, renew"]],
+["2 Friction points","#f0883e",[
+ "3 taps / 3 screens to mark delivered","Core actions buried 2–3 levels","Reassign lag 8–15 min; status lag 20–60 min",
+ "Crash loses route; offline blank","35% silent photo upload failure","Routing ignores closures/docks",
+ "Shadow systems: WhatsApp, paper, screenshots"]],
+["3 Features: effort vs impact","#3fb950",[
+ "QUICK WINS: 1-tap deliver + undo","QUICK WINS: pinned Start/Deliver home","QUICK WINS: photo retry queue + confirm",
+ "QUICK WINS: push + ack on reassignment","BIG BETS: offline-first stop list","BIG BETS: <5s real-time sync pipeline",
+ "BIG BETS: role-based Velocity mode","MID: saved local overrides (docks, closures)","DEFER: GPS drift, full re-optimisation"]],
+["4 Monetization","#d29922",[
+ "Tiered editions (core / enterprise)","Free Velocity as retention play","Cheap frontline seats (cannibalisation?)",
+ "Paid add-ons: analytics, integrations","Outcome / SLA pricing","Rule: never charge for reliability fixes"]],
+["5 Retention risks","#f778ba",[
+ "Largest account defects → joint pilot + proof","Shadow IT hardens → fix sync/offline first",
+ "Trust slow to regain → ship visible fixes","Pruning angers admins → opt-in modules + rollback","Driver churn → 1-day onboarding goal"]],
+["6 Metrics & instrumentation","#a371f7",[
+ "Taps/seconds to Start & Deliver","Frontline DAU","Reassign propagation p95","Photo upload success; crash-free routes",
+ "Gap: no usage analytics for '5%' claim"]],
+["7 Stakeholders & segments","#79c0ff",[
+ "Buyer ≠ user","Rural: offline critical","Urban: GPS density","Night dispatch: board trust","Enterprise vs mid-size 3PL"]],
+["8 Technical enablers","#56d364",[
+ "Offline-first data layer","Event-driven sync + acks","Android 12/13 stability, stop pagination","Feature-flag / role-config framework","Sync latency observability"]],
+["9 Competitive positioning","#ffa657",[
+ "Rival = 'just routing, done well'","Position: fastest live ops + enterprise depth","Win on speed & trust; compliance as moat"]],
+["10 Research gaps","#ff7b72",[
+ "Which task sends users off-platform?","Quantify ARR at risk, renewal dates","Small sample (7 drivers) → segment","Are sync severities understated?"]],
+["⚡ Strategic tensions","#f85149",[
+ "Simplify vs enterprise depth (who owns default?)","Buyer vs user roadmap","Reliability vs visible features",
+ "Pruning vs revenue (5% features = 5% or 40% ARR?)","Free fix vs monetise Velocity","Speed claim needs defensible benchmark",
+ "Automation vs driver control"],true]
+];
+const ns="http://www.w3.org/2000/svg",svg=document.getElementById("s");
+const el=(n,a,p=svg,t)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;p.appendChild(e);return e};
+const LH=26,GAP=18,RX=20,RW=170,BX=250,BW=210,LX=520,LW=380;
+let y=20;const rows=[];
+T.forEach(b=>{const h=b[2].length*LH;rows.push({y,h});y+=h+GAP});
+const H=y+10;svg.setAttribute("viewBox",`0 0 ${LX+LW+30} ${H}`);svg.style.width="100%";svg.style.height="auto";
+const cy=H/2;
+el("rect",{x:RX,y:cy-30,width:RW,height:60,rx:30,fill:"#1f6feb"});
+el("text",{x:RX+RW/2,y:cy-3,"text-anchor":"middle",class:"rt"},svg,"RouteLogic");
+el("text",{x:RX+RW/2,y:cy+15,"text-anchor":"middle",class:"rt"},svg,"Velocity");
+T.forEach((b,i)=>{
+ const r=rows[i],by=r.y+r.h/2,c=b[1];
+ el("path",{d:`M${RX+RW},${cy} C${RX+RW+40},${cy} ${BX-40},${by} ${BX},${by}`,stroke:c,fill:"none","stroke-width":2.5,opacity:.8});
+ el("rect",{x:BX,y:by-16,width:BW,height:32,rx:8,fill:c});
+ el("text",{x:BX+BW/2,y:by+4,"text-anchor":"middle",class:"bt"},svg,b[0]);
+ b[2].forEach((l,j)=>{
+  const ly=r.y+j*LH+LH/2;
+  el("path",{d:`M${BX+BW},${by} C${BX+BW+30},${by} ${LX-30},${ly} ${LX},${ly}`,stroke:c,fill:"none","stroke-width":1.3,opacity:.6});
+  el("rect",{x:LX,y:ly-11,width:LW,height:22,rx:6,class:"leaf"+(b[3]?" tension":""),"stroke":b[3]?"#f85149":c,"stroke-opacity":.5});
+  el("text",{x:LX+10,y:ly+4},svg,l);
+ });
+});
+</script></body></html>
