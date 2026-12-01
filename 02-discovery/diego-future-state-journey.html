@@ -1,57 +1,128 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Diego Future-State Journey</title>
+<html lang="en"><head><meta charset="utf-8"><title>Diego Future-State Journey Blueprint</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0d1117;color:#e6edf3;font:13px -apple-system,Segoe UI,sans-serif;padding:18px}
-h1{font-size:18px;margin:0 0 2px}
-.sub{color:#8b949e;margin:0 0 16px}
-.line{position:relative;height:44px;margin:0 0 0}
-.line:before{content:"";position:absolute;left:4%;right:4%;top:20px;height:4px;background:linear-gradient(90deg,#58a6ff,#3fb950,#d29922,#a371f7);border-radius:2px}
-.dots{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
-.dot{display:flex;justify-content:center}
-.dot span{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#0d1117;border:4px solid #0d1117}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.card{background:#161b22;border:1px solid #30363d;border-top:4px solid var(--c);border-radius:10px;padding:12px}
-.card h2{margin:0 0 8px;font-size:14px;color:var(--c)}
-.f{margin:0 0 9px}
-.f b{display:block;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#8b949e;margin-bottom:2px}
-.f i{color:var(--c);font-style:normal;font-weight:700}
-.adv{margin-top:16px;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:12px 14px}
-.adv h2{margin:0 0 8px;font-size:14px}
-.adv ol{margin:0;padding-left:20px}.adv li{margin:4px 0}
-.adv i{color:#3fb950;font-style:normal;font-weight:700}
+body{margin:0;background:#0d1117;color:#e6edf3;font:12.5px -apple-system,Segoe UI,sans-serif;padding:18px;min-width:980px}
+h1{font-size:19px;margin:0}
+.sub{color:#8b949e;margin:2px 0 14px}
+.persona{display:flex;gap:14px;align-items:center;background:#161b22;border:1px solid #30363d;border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.persona .av{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #1f6feb}
+.persona b{font-size:15px}
+.persona p{margin:3px 0 0;color:#c9d1d9}
+.persona .fr{color:#f0883e}
+.g{display:grid;grid-template-columns:118px repeat(4,1fr);gap:8px;margin-bottom:8px;align-items:stretch}
+.lab{display:flex;align-items:center;color:#8b949e;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.3}
+.cell{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:8px 10px;line-height:1.4}
+.cell i{font-style:normal;font-weight:700;color:var(--c)}
+.hd{background:#161b22;border:1px solid #30363d;border-top:4px solid var(--c);border-radius:10px;padding:8px;text-align:center}
+.hd h2{margin:4px 0 0;font-size:14px;color:var(--c)}
+.hd small{color:#8b949e}
+.hd img{width:100%;height:120px;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px}
+.line{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:#8b949e;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.line:after{content:"";flex:1;border-top:2px dashed #30363d}
+.pain{background:#2a1517;border-color:#5a2528}
+.chip{display:inline-block;background:#21262d;border:1px solid #30363d;border-radius:20px;padding:1px 8px;margin:2px 3px 2px 0;font-size:11px}
+.curve{grid-column:2/-1;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:6px 6px 0}
+.legend{display:flex;gap:16px;font-size:11px;color:#8b949e;padding:2px 8px}
+.adv{margin-top:14px;background:#0f2417;border:1px solid #1f6f3a;border-radius:10px;padding:12px 16px}
+.adv h2{margin:0 0 6px;font-size:14px;color:#3fb950}
+.adv ol{margin:0;padding-left:20px}.adv li{margin:3px 0}.adv i{font-style:normal;font-weight:700;color:#3fb950}
+.note{color:#6e7681;font-size:10.5px;margin-top:8px}
 </style></head><body>
 <h1>Diego's Future-State Journey: RouteLogic Velocity</h1>
-<p class="sub">Persona: 3-year delivery driver, hands full, doing dozens of stops a day. Goal: mark each stop delivered and start the next, without breaking flow.</p>
-<div class="line"></div>
-<div class="dots" style="margin-top:-44px;margin-bottom:6px">
- <div class="dot"><span style="background:#58a6ff">1</span></div>
- <div class="dot"><span style="background:#3fb950">2</span></div>
- <div class="dot"><span style="background:#d29922">3</span></div>
- <div class="dot"><span style="background:#a371f7">4</span></div>
+<p class="sub">Service blueprint: what Diego does and touches, what the dispatcher sees, and what powers it behind the scenes.</p>
+
+<div class="persona">
+ <img class="av" src="diego-journey-img/diego.jpg" alt="Diego">
+ <div><b>Diego, delivery driver, 3 years</b>
+ <p><b>Goal:</b> mark each stop delivered and start the next, without breaking flow.</p>
+ <p class="fr"><b>Today's misery:</b> three taps across three screens at a rainy doorstep, so he texts his dispatcher instead (UXR-01, BUG-2055).</p></div>
 </div>
-<div class="grid">
- <div class="card" style="--c:#58a6ff"><h2>1. Start the Route</h2>
-  <p class="f"><b>User action</b>Opens app, taps pinned Start Route <i>→</i> route begins in one tap.</p>
-  <p class="f"><b>Internal state</b>Feels calm and ready <i>→</i> attention stays on the road, not menus.</p>
-  <p class="f"><b>Pain point addressed</b>Start Route buried 2–3 levels deep (BUG-2079) <i>→</i> now pinned on home screen.</p></div>
- <div class="card" style="--c:#3fb950"><h2>2. Stay in Sync En Route</h2>
-  <p class="f"><b>User action</b>Gets push on reassignment, taps Acknowledge <i>→</i> never follows a stale route.</p>
-  <p class="f"><b>Internal state</b>Feels informed and in control <i>→</i> trusts the app over WhatsApp.</p>
-  <p class="f"><b>Pain point addressed</b>8–15 min reassignment lag (BUG-2044) <i>→</i> delivered in under five seconds.</p></div>
- <div class="card" style="--c:#d29922"><h2>3. Deliver at the Doorstep</h2>
-  <p class="f"><b>User action</b>Hands over package, taps once <i>→</i> stop closes, photo and time attached.</p>
-  <p class="f"><b>Internal state</b>Hands full and rushed <i>→</i> one thumb, one tap, with undo if wrong.</p>
-  <p class="f"><b>Pain point addressed</b>Three taps across three screens (BUG-2055) <i>→</i> single-tap completion.</p></div>
- <div class="card" style="--c:#a371f7"><h2>4. Recover and Move On</h2>
-  <p class="f"><b>User action</b>Enters dead zone, photo queues and retries <i>→</i> proof uploads without retakes.</p>
-  <p class="f"><b>Internal state</b>Sees "saved, syncing" <i>→</i> moves on, confident nothing is lost.</p>
-  <p class="f"><b>Pain point addressed</b>Silent upload failures, blank offline route, crashes (BUG-2061/2050/2031) <i>→</i> nothing lost.</p></div>
+
+<!-- stage headers with pictures -->
+<div class="g">
+ <div class="lab">Stage</div>
+ <div class="hd" style="--c:#58a6ff"><img src="diego-journey-img/stage1.jpg" alt="Stage 1"><small>Stage 1</small><h2>Start the Route</h2></div>
+ <div class="hd" style="--c:#3fb950"><img src="diego-journey-img/stage2.jpg" alt="Stage 2"><small>Stage 2</small><h2>Stay in Sync En Route</h2></div>
+ <div class="hd" style="--c:#d29922"><img src="diego-journey-img/stage3.jpg" alt="Stage 3"><small>Stage 3</small><h2>Deliver at the Doorstep</h2></div>
+ <div class="hd" style="--c:#a371f7"><img src="diego-journey-img/stage4.jpg" alt="Stage 4"><small>Stage 4</small><h2>Recover and Move On</h2></div>
 </div>
-<div class="adv"><h2>3 Competitive Advantages over the Manual Workaround (texting, paper)</h2>
+
+<!-- emotion curve -->
+<div class="g"><div class="lab">Diego's emotion</div>
+ <div class="curve"><svg id="emo" viewBox="0 0 1000 190" width="100%"></svg>
+ <div class="legend"><span style="color:#f85149">┅ Today (inferred from research)</span><span style="color:#3fb950">━ With Velocity (target)</span><span style="color:#d29922">↑ Pain point addressed (bug fixed)</span></div></div></div>
+
+<div class="g"><div class="lab">Diego's actions</div>
+ <div class="cell">Opens app, taps pinned Start Route <i>→</i> route begins in one tap.</div>
+ <div class="cell">Gets push on reassignment, taps Acknowledge <i>→</i> never follows a stale route.</div>
+ <div class="cell">Hands over package, taps once <i>→</i> stop closes, photo and time attached.</div>
+ <div class="cell">Enters dead zone, photo queues and retries <i>→</i> proof uploads without retakes.</div></div>
+
+<div class="g"><div class="lab">Internal state</div>
+ <div class="cell">Feels calm and ready <i>→</i> attention stays on the road, not menus.</div>
+ <div class="cell">Feels informed and in control <i>→</i> trusts the app over WhatsApp.</div>
+ <div class="cell">Hands full and rushed <i>→</i> one thumb, one tap, with undo if wrong.</div>
+ <div class="cell">Sees "saved, syncing" <i>→</i> moves on, confident nothing is lost.</div></div>
+
+<div class="line">Line of interaction</div>
+<div class="g"><div class="lab">Touchpoints<br>(what he sees &amp; touches)</div>
+ <div class="cell"><span class="chip">Pinned Start Route</span><span class="chip">Role-based home</span></div>
+ <div class="cell"><span class="chip">Push notification</span><span class="chip">Acknowledge button</span><span class="chip">Updated route</span></div>
+ <div class="cell"><span class="chip">One-tap Delivered</span><span class="chip">Camera</span><span class="chip">Undo toast</span></div>
+ <div class="cell"><span class="chip">"Saved, syncing" status</span><span class="chip">Report failed delivery</span></div></div>
+<div class="line">Line of visibility</div>
+<div class="g"><div class="lab">Backstage<br>(dispatcher &amp; ops)</div>
+ <div class="cell">Board shows route "Started" instantly. Dispatcher stops asking by text.</div>
+ <div class="cell">Dispatcher reassigns and sees an "Acknowledged" receipt. No WhatsApp check.</div>
+ <div class="cell">Stop flips to Delivered with photo and timestamp. Board stays trustworthy.</div>
+ <div class="cell">Dispatcher sees "pending upload", then proof arrives. Nothing to chase.</div></div>
+<div class="line">Line of internal interaction</div>
+<div class="g"><div class="lab">Support systems</div>
+ <div class="cell">Role-based Velocity mode; enterprise modules hidden, not deleted.</div>
+ <div class="cell">Event-driven sync, under 5s, with delivery receipts.</div>
+ <div class="cell">Single-tap completion; proof auto-attached to the stop record.</div>
+ <div class="cell">Offline-first cache, photo retry queue, crash-safe route persistence.</div></div>
+
+<div class="g"><div class="lab">Pain point addressed</div>
+ <div class="cell pain">Start Route buried 2–3 levels deep (BUG-2079) <i style="color:#58a6ff">→</i> now pinned on home screen.</div>
+ <div class="cell pain">8–15 min reassignment lag (BUG-2044) <i style="color:#3fb950">→</i> delivered in under five seconds.</div>
+ <div class="cell pain">Three taps across three screens (BUG-2055) <i style="color:#d29922">→</i> single-tap completion.</div>
+ <div class="cell pain">Silent upload failures, blank offline route, crashes (BUG-2061/2050/2031) <i style="color:#a371f7">→</i> nothing lost.</div></div>
+
+<div class="adv"><h2>3 competitive advantages over the manual workaround (texting, paper)</h2>
 <ol>
  <li>One tap updates driver, board and record <i>→</i> no double entry.</li>
  <li>Photo and timestamp attach automatically <i>→</i> audit-ready proof a text can't give.</li>
  <li>Dispatcher sees completion in seconds <i>→</i> no human relay, no stale board.</li>
 </ol></div>
+<p class="note">Photos are AI-generated for illustration only. Emotion curves are illustrative, based on the research quotes (UXR-01, 02, 03, 07, 11) and the target design. They are not measured data.</p>
+
+<script>
+const svg=document.getElementById("emo"),ns="http://www.w3.org/2000/svg";
+const mk=(n,a,t)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;svg.appendChild(e);return e};
+const xs=[125,375,625,875],Y=v=>95-v*75; // v in [-1,1]
+mk("line",{x1:0,x2:1000,y1:95,y2:95,stroke:"#30363d","stroke-dasharray":"4 4"});
+mk("text",{x:6,y:18,fill:"#6e7681","font-size":11},"Delighted");mk("text",{x:6,y:182,fill:"#6e7681","font-size":11},"Frustrated");
+const smooth=p=>{let d=`M${p[0][0]},${p[0][1]}`;for(let i=1;i<p.length;i++){const[a,b]=[p[i-1],p[i]],m=(a[0]+b[0])/2;d+=` C${m},${a[1]} ${m},${b[1]} ${b[0]},${b[1]}`}return d};
+const cur=[-.2,-.6,-.9,-.7],fut=[.6,.7,.55,.72];
+const cp=cur.map((v,i)=>[xs[i],Y(v)]),fp=fut.map((v,i)=>[xs[i],Y(v)]);
+mk("path",{d:smooth(cp),fill:"none",stroke:"#f85149","stroke-width":3,"stroke-dasharray":"7 6"});
+mk("path",{d:smooth(fp),fill:"none",stroke:"#3fb950","stroke-width":4});
+const cl=["Hunting for the button","Driving the wrong way","Soaked, 3 taps, texting","Retaking photos"];
+const fl=["Calm","In control","Relieved","Confident"];
+const ce=["😕","😠","😫","😤"],fe=["🙂","😌","😅","😎"];
+const pains=["BUG-2079 fixed","BUG-2044 fixed","BUG-2055 fixed","BUG-2061/2050/2031 fixed"];
+svg.insertAdjacentHTML("afterbegin",'<defs><marker id="up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#d29922"/></marker></defs>');
+xs.forEach((x,i)=>{
+ mk("line",{x1:x,x2:x,y1:cp[i][1]-8,y2:fp[i][1]+9,stroke:"#d29922","stroke-width":2,"stroke-dasharray":"2 3","marker-end":"url(#up)"});
+ mk("text",{x:x-8,y:91,"text-anchor":"end",fill:"#d29922","font-size":10.5,"font-weight":700},pains[i]);
+ mk("circle",{cx:x,cy:cp[i][1],r:6,fill:"#f85149"});
+ mk("text",{x:x,y:cp[i][1]+(i==2?20:16)+(i==2?2:0),"text-anchor":"middle",fill:"#f85149","font-size":11},cl[i]);
+ mk("circle",{cx:x,cy:fp[i][1],r:7,fill:"#3fb950"});
+ mk("text",{x:x,y:fp[i][1]-22,"text-anchor":"middle","font-size":20},fe[i]);
+ mk("text",{x:x,y:fp[i][1]-10-14+28,"text-anchor":"middle",fill:"#3fb950","font-size":11,"font-weight":700},"");
+ mk("text",{x:x+18,y:fp[i][1]-26,fill:"#3fb950","font-size":11,"font-weight":700},fl[i]);
+});
+</script>
 </body></html>
