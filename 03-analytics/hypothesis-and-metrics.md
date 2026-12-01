@@ -7,6 +7,12 @@
 
 > Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
 
+**Short version**
+
+Because drivers like Diego tap through three screens at the doorstep and compliance takes 14.6 min vs. a 3 min benchmark, I believe a one-tap stop-completion and compliance flow will bring frontline work back into RouteLogic, as measured by a 50% cut in compliance check time. I will protect Core Dispatch CSAT (4.0 or above) and decide after a 4-week pilot.
+
+**Full version**
+
 Based on **Diego's quote that completing a delivery takes three screens in the rain, so he texts his dispatcher instead (UXR-01, BUG-2055), and on the snapshot data (drivers' Compliance CSAT of 2.8, a 14.6-minute compliance task vs. a 3-minute benchmark, and daily time lost up from 9 to 31 minutes)**, I believe that **making stop completion and compliance proof a one-tap flow** for **delivery drivers like Diego** will result in **drivers completing stops in-app instead of by text, which cuts daily time lost and reduces complexity-driven churn**, as measured by a **50% reduction** in **median time to complete a compliance check (14.6 → about 7 min)**. I will protect **Core Dispatch CSAT (at or above 4.0) and compliance record completeness**, and will make a go/no-go decision after **a 4-week pilot with at least 2 accounts and 5,000 completed stops**.
 
 ## Hypothesis inputs
