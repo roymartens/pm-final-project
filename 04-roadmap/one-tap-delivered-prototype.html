@@ -67,16 +67,22 @@
   <h2>Prototype controls</h2>
   <div class="row"><span>Connection</span><button class="sw on" id="swNet" aria-label="Toggle online"></button></div>
   <div class="row"><span>Simulate sync failure</span><button class="sw" id="swFail" aria-label="Toggle sync failure"></button></div>
+  <div class="row"><span>Stop list cached offline (BUG-2050)</span><button class="sw on" id="swCache" aria-label="Toggle cache"></button></div>
+  <div class="row"><span>Dispatcher board lag, 20 s (BUG-2072)</span><button class="sw" id="swLag" aria-label="Toggle lag"></button></div>
+  <div class="row"><span>App crash (BUG-2031)</span><button class="reset" id="crash">Crash now</button></div>
   <div class="row"><span>Flow under test</span>
     <div class="seg" id="seg"><button data-m="velocity" class="on">One-tap</button><button data-m="current">Current (3 taps)</button></div>
   </div>
   <div class="row"><span>Route</span><button class="reset" id="reset">Reset</button></div>
 
+  <h3>Dispatcher sees</h3>
+  <div class="stat" id="board"></div>
+
   <h3>Completion log (FR8)</h3>
   <table><thead><tr><th>Stop</th><th>Flow</th><th>Taps</th><th>Time</th><th>Sync</th></tr></thead><tbody id="log"></tbody></table>
   <div class="stat" id="stats"></div>
 
-  <p class="note">The "current" flow is illustrative: the real three screens are not documented, so only the tap count (BUG-2055) is reflected. State is held in one object (the useState equivalent) with no APIs, login or storage. All data is mock.</p>
+  <p class="note">The "current" flow is illustrative: the real three screens are not documented, so only the tap count (BUG-2055) is reflected. State is held in one object (the useState equivalent) with no APIs or login. Crash recovery assumes the real app persists its queue on the device; the prototype simulates that. All data is mock.</p>
 </div>
 
 <script>
@@ -90,7 +96,7 @@ const STOPS = [
 ];
 const fresh = () => ({
   screen:"route", idx:0, mode:"velocity", step:1, taps:0, openedAt:0, lastTapAt:0,
-  status:STOPS.map(()=> "todo"), online:true, failSync:false,
+  status:STOPS.map(()=> "todo"), online:true, failSync:false, cached:true, lag:false, notice:"",
   doneIdx:null, sheet:false, kind:"delivered", reason:"", undoDeadline:0, queue:[], log:[], processing:false
 });
 let S = fresh();
@@ -108,8 +114,11 @@ function done(){ return S.status.filter(s=>s!=="todo").length; }
 function render(){
   const st = STOPS[S.idx], p = $("phone");
   let h = header();
-  if(S.screen==="route"){
+  if(!S.online && !S.cached && (S.screen==="route"||S.screen==="stop")){
+    h += `<div class="body center"><h1>No route offline</h1><div class="sub">The stop list was not saved on this device (BUG-2050). The driver cannot see or complete stops.</div></div>`;
+  } else if(S.screen==="route"){
     h += `<div class="body"><h1>Today's route</h1><div class="sub">Stop ${S.idx+1} of ${STOPS.length}</div>
+      ${S.notice?`<div class="sub" style="color:#b45309"><b>${S.notice}</b></div>`:""}
       <div class="progress"><i style="width:${done()/STOPS.length*100}%"></i></div>
       <div class="card"><div class="sub">NEXT STOP</div><div class="addr">${st.addr}</div>
         <div class="meta">${st.parcels} parcel${st.parcels>1?"s":""} · ETA ${st.eta}</div></div>
@@ -159,7 +168,7 @@ function render(){
 
 function bind(){
   const on=(id,fn)=>{const e=$(id); if(e) e.onclick=fn;};
-  on("open",()=>{S.screen="stop";S.step=1;S.taps=0;S.openedAt=Date.now();render();});
+  on("open",()=>{S.notice="";S.screen="stop";S.step=1;S.taps=0;S.openedAt=Date.now();render();});
   on("deliver",()=>{S.taps++;complete();});
   on("stepbtn",()=>{S.taps++; if(S.step<3){S.step++;render();} else complete();});
   on("cant",()=>{S.sheet=true;render();});
@@ -214,7 +223,7 @@ function pump(){
   S.processing=true;
   setTimeout(()=>{
     S.processing=false;
-    if(S.queue.includes(q) && S.online && !S.failSync){ q.state="sent"; render(); }
+    if(S.queue.includes(q) && S.online && !S.failSync){ q.state="sent"; q.sentAt=Date.now(); render(); }
     pump();
   },SYNC_MS);
 }
@@ -231,7 +240,20 @@ function avg(mode){
   const a=S.log.filter(l=>!l.undone&&l.mode===mode&&l.kind==="delivered"); 
   return a.length ? a.reduce((s,l)=>s+l.ms,0)/a.length : null;
 }
+function boardHtml(){
+  return STOPS.map((st,i)=>{
+    const q=S.queue.find(x=>x.idx===i);
+    let v="Not started";
+    if(q && q.state==="sent" && (!S.lag || Date.now()-q.sentAt>=20000)) v = q.kind==="failed" ? "Not delivered ("+q.reason+")" : "Delivered";
+    else if(q) v = i===S.idx||S.status[i]!=="todo" ? "In progress" : "Not started";
+    else if(i===S.idx && S.screen!=="complete") v="In progress";
+    return `${i+1}. ${st.addr}: <b>${v}</b>`;
+  }).join("<br>");
+}
+setInterval(()=>{const b=$("board"); if(b) b.innerHTML=boardHtml();},500);
 function renderPanel(){
+  $("swCache").className="sw"+(S.cached?" on":"");
+  $("swLag").className="sw"+(S.lag?" on":"");
   $("swNet").className="sw"+(S.online?" on":"");
   $("swFail").className="sw"+(S.failSync?" on":"");
   document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.m===S.mode));
@@ -246,11 +268,21 @@ function renderPanel(){
   $("stats").innerHTML = s;
 }
 
+$("swCache").onclick=()=>{S.cached=!S.cached; render();};
+$("swLag").onclick=()=>{S.lag=!S.lag; render();};
+$("crash").onclick=()=>{
+  const i=S.status.indexOf("todo");
+  S.sheet=false; S.step=1; S.taps=0; S.processing=false;
+  S.idx = i<0 ? STOPS.length-1 : i;
+  S.screen = i<0 ? "complete" : "route";
+  S.notice = "App restarted. Saved stops recovered.";
+  render(); pump();
+};
 $("swNet").onclick=()=>{S.online=!S.online; render(); if(S.online) pump();};
 $("swFail").onclick=()=>{S.failSync=!S.failSync; render(); if(!S.failSync) pump();};
-$("reset").onclick=()=>{const m=S.mode,o=S.online,f=S.failSync;S=fresh();S.mode=m;S.online=o;S.failSync=f;render();};
+$("reset").onclick=()=>{const m=S.mode,o=S.online,f=S.failSync;const c=S.cached,l=S.lag;S=fresh();S.mode=m;S.online=o;S.failSync=f;S.cached=c;S.lag=l;render();};
 document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{
-  const m=b.dataset.m; const keep=S; S=fresh(); S.mode=m; S.online=keep.online; S.failSync=keep.failSync;
+  const m=b.dataset.m; const keep=S; S=fresh(); S.mode=m; S.online=keep.online; S.failSync=keep.failSync; S.cached=keep.cached; S.lag=keep.lag;
   S.log=keep.log.filter(l=>!l.undone).map(l=>({...l,idx:-1})); render();
 });
 render();
