@@ -11,6 +11,21 @@
 - **Where the prototype revealed a gap in my PRD logic (what I updated):** "Can't deliver" was a dead button, because the PRD only described the happy path. I added a reason sheet (No answer, Wrong address, Access blocked), a "Not delivered" confirmation with undo, and the same offline queue. Failed attempts are excluded from the time-on-task average. The reasons are placeholders until dispatchers' real codes are known.
 - **My shareable prototype URL:** https://htmlpreview.github.io/?https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/one-tap-delivered-prototype.html
 
+## Stress test: pain-point coverage and dependencies
+
+Checked against the 12 research notes and 10 bug reports. Added after the first PRD draft.
+
+**Covered:** BUG-2055 / UXR-01 (three-screen flow), UXR-08 / UXR-04 (failed delivery hard to find, via Can't deliver).
+
+**Added as dependencies and edge cases (the prototype has a control for each):**
+- **BUG-2050, offline doesn't cache the stop list.** One-tap offline only works if the stop list is on the device. Pilot gate: the route loads in airplane mode before go-live.
+- **BUG-2072, dispatcher status lags 20-60 min.** Our 5 s sync target depends on the dispatcher board updating. If it lags, dispatchers still won't see the benefit and may keep texting. Pilot gate: board shows Delivered within the target.
+- **BUG-2031, crash loses the route.** Saved-on-device taps must survive an app crash and restart, and sync afterwards.
+
+**Not covered, by decision:** BUG-2079 Start Route (P2), BUG-2044 reassignment delay (a stop reassigned after delivery needs an edge case in V2), BUG-2061 proof upload (optional proof is Should), BUG-2068 routing quality and BUG-2085 GPS drift (not relevant).
+
+**Compliance:** not covered. The evidence is coordinator-side only (14.6 min step) and not in Diego's flow. The audit of the three old screens (Could) must confirm that none is a mandatory step.
+
 ## Caveats
 
 - Thresholds (72 pt, 200 ms, 5 s, 1 s) are my proposals, not validated values.
