@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic Velocity · Roadmap</title>
+<style>
+  :root{--bg:#f5f6f8;--ink:#14213d;--mute:#5b667a;--line:#e1e5ec;--card:#fff;
+    --qw:#16a34a;--mp:#2563eb;--fi:#d97706;--ts:#dc2626;--en:#7c3aed;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--ink);color:#fff;padding:24px 32px}
+  header h1{margin:0;font-size:24px}
+  header h1 span{color:#fbbf24}
+  header p{margin:6px 0 0;color:#cbd5e1;font-size:14px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .chip{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px;font-size:12px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:16px 32px 0}
+  .bar b{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
+  .f{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--ink)}
+  .f.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:16px 32px}
+  @media(max-width:900px){.lanes{grid-template-columns:1fr}}
+  .lane{background:#eceff4;border-radius:12px;padding:14px}
+  .lane h2{margin:0;font-size:15px;letter-spacing:.06em}
+  .lane .sub{font-size:12px;color:var(--mute);margin:2px 0 12px}
+  .lane.now h2{color:#b91c1c}.lane.next h2{color:#b45309}.lane.later h2{color:#475569}
+  .card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:box-shadow .15s,opacity .15s}
+  .card:hover{box-shadow:0 4px 14px rgba(20,33,61,.12)}
+  .card.dim{opacity:.18}
+  .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .name{font-weight:600;font-size:14px}
+  .id{color:var(--mute);font-weight:500;margin-right:6px}
+  .badge{font-size:11px;font-weight:600;color:#fff;background:var(--c);border-radius:6px;padding:2px 8px;white-space:nowrap}
+  .why{font-size:13px;color:var(--mute);margin:8px 0 0;line-height:1.4}
+  .detail{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink)}
+  .card.open .detail{display:block}
+  .scores{display:flex;gap:8px;margin-bottom:6px}
+  .scores span{background:#f1f5f9;border-radius:6px;padding:2px 8px}
+  .cut{margin:0 32px 32px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .cut h2{margin:0 0 4px;font-size:15px;color:var(--ts)}
+  .cut .sub{font-size:12px;color:var(--mute);margin-bottom:12px}
+  .cutgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+  .cut .card{margin:0;border-left-color:var(--c);background:#fafafa}
+  .cut .name{text-decoration:line-through;text-decoration-color:#94a3b8}
+  footer{padding:0 32px 28px;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <h1>RouteLogic <span>Velocity</span> · Roadmap</h1>
+  <p>Hypothesis: a one-tap "Delivered" flow brings stop completion back into the app. Primary metric: taps and median time to mark a stop delivered (3 screens → 1 tap, −50%).</p>
+  <div class="meta">
+    <span class="chip">Team: 2 engineers + 1 designer + 1 CS lead</span>
+    <span class="chip">Persona: Diego, delivery driver</span>
+    <span class="chip">Guardrail: Core Dispatch CSAT ≥ 4.0</span>
+  </div>
+</header>
+
+<div class="bar" id="bar"><b>Filter by quadrant</b></div>
+<div class="lanes" id="lanes"></div>
+
+<section class="cut">
+  <h2>Cut List</h2>
+  <div class="sub">Removed from scope. Each fails the persona test: it doesn't move taps or time to mark a stop delivered.</div>
+  <div class="cutgrid" id="cut"></div>
+</section>
+<footer>Click a card for scores. Value and effort scores are PM judgement; effort has no engineering validation yet. B11, B12 and D1 are new items added after the backlog scoring.</footer>
+
+<script>
+const Q={"Quick Win":"var(--qw)","Major Project":"var(--mp)","Fill-In":"var(--fi)","Time Sinker":"var(--ts)","Enabler":"var(--en)"};
+const lanes=[
+ {key:"now",title:"NOW",sub:"Pilot · 4 weeks · 3 accounts",items:[
+  {id:"B11",name:"One-Tap Delivered",q:"Quick Win",v:5,e:2,why:"Cuts Diego's three screens to one tap (BUG-2055), the direct driver of the primary metric."},
+  {id:"B12",name:"Start Route as Primary Action",q:"Quick Win",v:4,e:2,why:"His most-used button (~30×/day) is buried (BUG-2079); surface it and demote unused modules."},
+  {id:"D1",name:"Baseline Instrumentation + Compliance Discovery",q:"Enabler",v:4,e:1,why:"In-app completion and time-to-deliver have no baseline, and nobody knows where compliance sits in a delivery."}
+ ]},
+ {key:"next",title:"NEXT",sub:"GA release · weeks 5–8",items:[
+  {id:"B6",name:"Driver Alert Notifications",q:"Quick Win",v:3,e:3,why:"Addresses wrong-way driving after reassignments (UXR-02); only works if sync lag is fixed, and compliance-flag alerts stay out."},
+  {id:"B3",name:"Shift Handoff Wizard",q:"Fill-In",v:1,e:2,why:"Saves ~6.8 min/day for coordinators; cheap, but it doesn't move the driver metric, so it only ships with spare capacity."}
+ ]},
+ {key:"later",title:"LATER",sub:"Backlog · gated on pilot results",items:[
+  {id:"B4",name:"Mobile-First Coordinator Dashboard",q:"Major Project",v:3,e:4,why:"Matches the 'core in 2 taps' strategy, but is coordinator-facing; revisit with driver delivery confirmation in scope."},
+  {id:"B1",name:"One-Click Compliance Checklist",q:"Time Sinker",v:2,e:4,why:"Compliance link to Diego is unverified; re-score to Value 4 if discovery shows it sits inside the delivery flow."},
+  {id:"B9",name:"Compliance Audit Trail Export",q:"Fill-In",v:1,e:2,why:"Legal and CS hygiene with no effect on the primary metric; schedule when capacity is free."}
+ ]}
+];
+const cut=[
+ {id:"B2",name:"Smart Daily Report Auto-Fill",q:"Time Sinker",v:1,e:4,why:"Coordinator task with no link to Diego; AI accuracy adds risk."},
+ {id:"B8",name:"Fleet Analytics Manager View",q:"Time Sinker",v:1,e:5,why:"Managers already rate Reporting 4.5; a Sales ask that adds more admin surface."},
+ {id:"B7",name:"Contextual AI ETA Display",q:"Fill-In",v:1,e:2,why:"11% driver adoption and a 2.1 CSAT; surfacing it adds noise, the opposite of Velocity."},
+ {id:"B5",name:"Step Progress Indicator",q:"Fill-In",v:1,e:1,why:"Shows where you are but removes no step or tap."},
+ {id:"B10",name:"In-App Coordinator Training",q:"Fill-In",v:1,e:2,why:"Trains people to navigate complexity instead of removing it, and serves coordinators, not Diego."}
+];
+function card(i){
+  const d=document.createElement("div");
+  d.className="card";d.dataset.q=i.q;d.style.setProperty("--c",Q[i.q]);
+  d.innerHTML=`<div class="top"><div class="name"><span class="id">${i.id}</span>${i.name}</div><span class="badge">${i.q}</span></div>
+  <p class="why">${i.why}</p>
+  <div class="detail"><div class="scores"><span>Value ${i.v}/5</span><span>Effort ${i.e}/5</span></div></div>`;
+  d.onclick=()=>d.classList.toggle("open");
+  return d;
+}
+const L=document.getElementById("lanes");
+lanes.forEach(l=>{
+  const el=document.createElement("div");el.className="lane "+l.key;
+  el.innerHTML=`<h2>${l.title}</h2><div class="sub">${l.sub}</div>`;
+  l.items.forEach(i=>el.appendChild(card(i)));
+  L.appendChild(el);
+});
+const C=document.getElementById("cut");cut.forEach(i=>C.appendChild(card(i)));
+const bar=document.getElementById("bar");
+["All",...Object.keys(Q)].forEach(k=>{
+  const b=document.createElement("button");b.className="f"+(k==="All"?" on":"");b.textContent=k;
+  b.onclick=()=>{
+    bar.querySelectorAll(".f").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+    document.querySelectorAll(".card").forEach(c=>c.classList.toggle("dim",k!=="All"&&c.dataset.q!==k));
+  };
+  bar.appendChild(b);
+});
+</script>
+</body>
+</html>
