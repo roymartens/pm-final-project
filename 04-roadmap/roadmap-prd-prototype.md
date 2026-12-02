@@ -20,3 +20,5 @@
 It basically proposed 3 new ones, based on the primary metric.
 - **What I cut, and the “no” I’m protecting the scope from:** B2, B8, B7, B5 and B10.
 - **Prototype/roadmap screenshot link (paste into your deliverables):** https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/routelogic-velocity-roadmap.html
+
+https://htmlpreview.github.io/?https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/routelogic-velocity-roadmap.html
