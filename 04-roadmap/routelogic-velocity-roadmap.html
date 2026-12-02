@@ -32,6 +32,8 @@
   .name{font-weight:600;font-size:14px}
   .id{color:var(--mute);font-weight:500;margin-right:6px}
   .badge{font-size:11px;font-weight:600;color:#fff;background:var(--c);border-radius:6px;padding:2px 8px;white-space:nowrap}
+  .card.prop{border-style:dashed;border-left-style:solid;background:#fcfaff}
+  .ptag{font-size:10px;font-weight:700;color:#7c3aed;background:#ede9fe;border-radius:4px;padding:1px 6px;margin-left:4px;text-transform:uppercase;letter-spacing:.04em;vertical-align:middle}
   .why{font-size:13px;color:var(--mute);margin:8px 0 0;line-height:1.4}
   .detail{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink)}
   .card.open .detail{display:block}
@@ -65,15 +67,15 @@
   <div class="sub">Removed from scope. Each fails the persona test: it doesn't move taps or time to mark a stop delivered.</div>
   <div class="cutgrid" id="cut"></div>
 </section>
-<footer>Click a card for scores. Value and effort scores are PM judgement; effort has no engineering validation yet. B11, B12 and D1 are new items added after the backlog scoring.</footer>
+<footer>Click a card for scores. Value and effort scores are PM judgement; effort has no engineering validation yet. Dashed cards marked Proposed (P1–P3) are not in the original backlog; they were added by the PM to address the persona friction and need your sign-off.</footer>
 
 <script>
 const Q={"Quick Win":"var(--qw)","Major Project":"var(--mp)","Fill-In":"var(--fi)","Time Sinker":"var(--ts)","Enabler":"var(--en)"};
 const lanes=[
  {key:"now",title:"NOW",sub:"Pilot · 4 weeks · 3 accounts",items:[
-  {id:"B11",name:"One-Tap Delivered",q:"Quick Win",v:5,e:2,why:"Cuts Diego's three screens to one tap (BUG-2055), the direct driver of the primary metric."},
-  {id:"B12",name:"Start Route as Primary Action",q:"Quick Win",v:4,e:2,why:"His most-used button (~30×/day) is buried (BUG-2079); surface it and demote unused modules."},
-  {id:"D1",name:"Baseline Instrumentation + Compliance Discovery",q:"Enabler",v:4,e:1,why:"In-app completion and time-to-deliver have no baseline, and nobody knows where compliance sits in a delivery."}
+  {id:"P1",prop:1,name:"One-Tap Delivered",q:"Quick Win",v:5,e:2,why:"Cuts Diego's three screens to one tap (BUG-2055), the direct driver of the primary metric."},
+  {id:"P2",prop:1,name:"Start Route as Primary Action",q:"Quick Win",v:4,e:2,why:"His most-used button (~30×/day) is buried (BUG-2079); surface it and demote unused modules."},
+  {id:"P3",prop:1,name:"Baseline Instrumentation + Compliance Discovery",q:"Enabler",v:4,e:1,why:"In-app completion and time-to-deliver have no baseline, and nobody knows where compliance sits in a delivery."}
  ]},
  {key:"next",title:"NEXT",sub:"GA release · weeks 5–8",items:[
   {id:"B6",name:"Driver Alert Notifications",q:"Quick Win",v:3,e:3,why:"Addresses wrong-way driving after reassignments (UXR-02); only works if sync lag is fixed, and compliance-flag alerts stay out."},
@@ -94,8 +96,8 @@ const cut=[
 ];
 function card(i){
   const d=document.createElement("div");
-  d.className="card";d.dataset.q=i.q;d.style.setProperty("--c",Q[i.q]);
-  d.innerHTML=`<div class="top"><div class="name"><span class="id">${i.id}</span>${i.name}</div><span class="badge">${i.q}</span></div>
+  d.className="card";d.dataset.q=i.q;if(i.prop)d.classList.add("prop");d.style.setProperty("--c",Q[i.q]);
+  d.innerHTML=`<div class="top"><div class="name"><span class="id">${i.id}</span>${i.name}${i.prop?' <span class="ptag">Proposed</span>':""}</div><span class="badge">${i.q}</span></div>
   <p class="why">${i.why}</p>
   <div class="detail"><div class="scores"><span>Value ${i.v}/5</span><span>Effort ${i.e}/5</span></div></div>`;
   d.onclick=()=>d.classList.toggle("open");
