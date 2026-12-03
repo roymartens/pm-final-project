@@ -9,7 +9,7 @@
 - **What I demoted from Must → Should/Won't, and why:** Auto-advance to the next stop, retry state, optional proof and dispatcher timestamp moved to Should: they help, but a driver can complete a stop without them. Audit of the three old screens moved to Could (V2): it is a risk, so I will ask the CS lead whether anything on them is mandatory. Voice, compliance redesign (B1), Start Route (P2), AI ETAs, analytics, alerts and customer notifications are Won't (NOW), to protect the scope.
 - **One thing my PRD makes explicit that a vague brief would have missed:** What happens offline and on a double tap. A tap without signal is saved on the device and never shown as "Sent", and a second tap within 1 second is ignored, so the dispatcher never sees a wrong or duplicate "delivered" status (guardrail: delivery record accuracy).
 - **Where the prototype revealed a gap in my PRD logic (what I updated):** "Can't deliver" was a dead button, because the PRD only described the happy path. I added a reason sheet (No answer, Wrong address, Access blocked), a "Not delivered" confirmation with undo, and the same offline queue. Failed attempts are excluded from the time-on-task average. The reasons are placeholders until dispatchers' real codes are known.
-- **My shareable prototype URL:** https://htmlpreview.github.io/?https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/one-tap-delivered-prototype.html
+- **My shareable prototype URL:** https://roymartens.github.io/pm-final-project/04-roadmap/one-tap-delivered-prototype.html
 
 ## Stress test: pain-point coverage and dependencies
 
