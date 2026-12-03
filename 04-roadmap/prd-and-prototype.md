@@ -26,6 +26,16 @@ Checked against the 12 research notes and 10 bug reports. Added after the first 
 
 **Compliance:** not covered. The evidence is coordinator-side only (14.6 min step) and not in Diego's flow. The audit of the three old screens (Could) must confirm that none is a mandatory step.
 
+## Proof of delivery (added after a second stress test)
+
+We first treated proof as optional. Nothing in the data says so (BUG-2061, UXR-07: drivers retake photos repeatedly), so both flows now model it. In the prototype, stops 2 and 4 require proof.
+
+- **Current flow:** 3 steps for stops without proof, 4 steps with proof (the photo is an extra step before confirming).
+- **One-tap flow:** 1 tap without proof. With proof, "Delivered" opens one capture screen: 2 taps.
+- **Proof status is separate from delivery status:** "Delivered · proof pending upload" retries in the background and never blocks the next stop. The dispatcher board shows "Delivered (proof pending)". A control simulates upload failure (BUG-2061).
+- **Time on task is measured separately** for stops with and without proof, so the 50% target is not distorted.
+- **Still unknown:** which accounts and parcel types require proof, and whether the real three screens include it. The CS lead must confirm before the pilot, and the audit of the three screens is now a pilot prerequisite, not a "Could".
+
 ## Caveats
 
 - Thresholds (72 pt, 200 ms, 5 s, 1 s) are my proposals, not validated values.
