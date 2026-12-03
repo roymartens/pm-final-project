@@ -19,6 +19,6 @@
 
 These three are my additions based on the primary metric, not backlog items. P1 is the feature scoped in the PRD. Its dispatcher side (the board showing Delivered quickly) is modelled in the prototype's "Dispatcher sees" panel.
 - **What I cut, and the “no” I’m protecting the scope from:** B2, B8, B7, B5 and B10.
-- **Prototype link:** https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/one-tap-delivered-prototype.html (playable preview: https://htmlpreview.github.io/?https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/one-tap-delivered-prototype.html). 
+- **Prototype link:** https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/one-tap-delivered-prototype.html (live page: https://roymartens.github.io/pm-final-project/04-roadmap/one-tap-delivered-prototype.html). 
 - **PRD:** https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/prd-and-prototype.md
-- **Interactive roadmap (screenshot link):** https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/routelogic-velocity-roadmap.html (playable preview: https://htmlpreview.github.io/?https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/routelogic-velocity-roadmap.html)
+- **Interactive roadmap (screenshot link):** https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/routelogic-velocity-roadmap.html (live page: https://roymartens.github.io/pm-final-project/04-roadmap/routelogic-velocity-roadmap.html)
