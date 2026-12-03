@@ -64,6 +64,7 @@
 - **Metrics:**
   - **Reach:** share of active drivers in the target accounts who saw the in-app card or demo. Target 60% by day 14.
   - **Trial:** share of active drivers who used One-Tap Delivered at least once. Target 40% by day 14.
+  - **Dispatcher trust:** share of delivered stops that show on the dispatcher's board within 5 s of sync, and confirmation messages (text, call, WhatsApp) per route. Dispatchers are told "you see delivered stops sooner" only after the board-lag gate passes.
   - **Outcome (lagging):** share of stops marked delivered in-app, against the pilot baseline.
   - All targets are proposals. Baselines come from the pilot, because none exist yet.
 - **Bad signal to watch for:** Checked at day 7 and day 14.
