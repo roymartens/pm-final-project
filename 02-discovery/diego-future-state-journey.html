@@ -2,33 +2,48 @@
 <html lang="en"><head><meta charset="utf-8"><title>Diego Future-State Journey Blueprint</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0d1117;color:#e6edf3;font:12.5px -apple-system,Segoe UI,sans-serif;padding:18px;min-width:980px}
-h1{font-size:19px;margin:0}
-.sub{color:#8b949e;margin:2px 0 14px}
-.persona{display:flex;gap:14px;align-items:center;background:#161b22;border:1px solid #30363d;border-radius:12px;padding:12px 16px;margin-bottom:14px}
+:root{--bg:#07162C;--fg:#ffffff;--muted:rgba(255,255,255,0.72);--line:rgba(255,255,255,0.10);--card:rgba(255,255,255,0.04);--acc:#fbbf24}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:12.5px;line-height:1.5;min-width:980px}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,color-mix(in srgb,var(--acc) 14%,transparent) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 90% 90%,rgba(168,139,250,0.08) 0%,transparent 60%);pointer-events:none;z-index:-1}
+main{position:relative;max-width:1280px;margin:0 auto;padding:36px 24px 20px}
+.badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 20px;border-top:1px solid var(--line)}
+h1{font-size:clamp(28px,3.6vw,40px);font-weight:900;line-height:1.1;margin:0 0 8px;background:linear-gradient(135deg,#fff 0%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:15px;margin:0 0 22px;max-width:760px}
+.persona{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:14px}
 .persona .av{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #1f6feb}
 .persona b{font-size:15px}
-.persona p{margin:3px 0 0;color:#c9d1d9}
+.persona p{margin:3px 0 0;color:rgba(255,255,255,.85)}
 .persona .fr{color:#f0883e}
 .g{display:grid;grid-template-columns:118px repeat(4,1fr);gap:8px;margin-bottom:8px;align-items:stretch}
-.lab{display:flex;align-items:center;color:#8b949e;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.3}
-.cell{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:8px 10px;line-height:1.4}
+.lab{display:flex;align-items:center;color:rgba(255,255,255,.6);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.3}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;line-height:1.4}
 .cell i{font-style:normal;font-weight:700;color:var(--c)}
-.hd{background:#161b22;border:1px solid #30363d;border-top:4px solid var(--c);border-radius:10px;padding:8px;text-align:center}
+.hd{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:8px;text-align:center}
 .hd h2{margin:4px 0 0;font-size:14px;color:var(--c)}
-.hd small{color:#8b949e}
+.hd small{color:rgba(255,255,255,.6)}
 .hd img{width:100%;height:120px;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px}
-.line{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:#8b949e;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-.line:after{content:"";flex:1;border-top:2px dashed #30363d}
-.pain{background:#2a1517;border-color:#5a2528}
-.chip{display:inline-block;background:#21262d;border:1px solid #30363d;border-radius:20px;padding:1px 8px;margin:2px 3px 2px 0;font-size:11px}
-.curve{grid-column:2/-1;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:6px 6px 0}
-.legend{display:flex;gap:16px;font-size:11px;color:#8b949e;padding:2px 8px}
-.adv{margin-top:14px;background:#0f2417;border:1px solid #1f6f3a;border-radius:10px;padding:12px 16px}
-.adv h2{margin:0 0 6px;font-size:14px;color:#3fb950}
-.adv ol{margin:0;padding-left:20px}.adv li{margin:3px 0}.adv i{font-style:normal;font-weight:700;color:#3fb950}
-.note{color:#6e7681;font-size:10.5px;margin-top:8px}
+.line{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.6);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.line:after{content:"";flex:1;border-top:2px dashed var(--line)}
+.pain{background:rgba(248,113,113,.10);border-color:rgba(248,113,113,.35)}
+.chip{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:20px;padding:1px 8px;margin:2px 3px 2px 0;font-size:11px}
+.curve{grid-column:2/-1;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 6px 0}
+.legend{display:flex;gap:16px;font-size:11px;color:rgba(255,255,255,.6);padding:2px 8px}
+.adv{margin-top:14px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35);border-radius:14px;padding:14px 18px}
+.adv h2{margin:0 0 6px;font-size:14px;color:#34d399}
+.adv ol{margin:0;padding-left:20px}.adv li{margin:3px 0}.adv i{font-style:normal;font-weight:700;color:#34d399}
+.note{color:rgba(255,255,255,.5);font-size:10.5px;margin-top:8px}
+
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 24px;background:rgba(7,22,44,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav b{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.nav div{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;padding:5px 14px;border-radius:999px;border:1px solid transparent}
+.nav a:hover{color:#fff;border-color:var(--line)}
+.nav a.cur{color:#07162C;background:var(--acc)}
 </style></head><body>
+<nav class="nav"><b>RouteLogic Velocity</b><div><a href="../07-presentation/final-presentation.html">Deck</a><a href="../02-discovery/diego-future-state-journey.html" class="cur">Journey</a><a href="../04-roadmap/routelogic-velocity-roadmap.html">Roadmap</a><a href="../04-roadmap/one-tap-delivered-prototype.html">Prototype</a></div></nav>
+<main>
+<div class="badge">Module 2 · Journey Map</div>
 <h1>Diego's Future-State Journey: RouteLogic Velocity</h1>
 <p class="sub">Service blueprint: what Diego does and touches, what the dispatcher sees, and what powers it behind the scenes.</p>
 
@@ -42,16 +57,16 @@ h1{font-size:19px;margin:0}
 <!-- stage headers with pictures -->
 <div class="g">
  <div class="lab">Stage</div>
- <div class="hd" style="--c:#58a6ff"><img src="diego-journey-img/stage1.jpg" alt="Stage 1"><small>Stage 1</small><h2>Start the Route</h2></div>
- <div class="hd" style="--c:#3fb950"><img src="diego-journey-img/stage2.jpg" alt="Stage 2"><small>Stage 2</small><h2>Stay in Sync En Route</h2></div>
- <div class="hd" style="--c:#d29922"><img src="diego-journey-img/stage3.jpg" alt="Stage 3"><small>Stage 3</small><h2>Deliver at the Doorstep</h2></div>
- <div class="hd" style="--c:#a371f7"><img src="diego-journey-img/stage4.jpg" alt="Stage 4"><small>Stage 4</small><h2>Recover and Move On</h2></div>
+ <div class="hd" style="--c:#60a5fa"><img src="diego-journey-img/stage1.jpg" alt="Stage 1"><small>Stage 1</small><h2>Start the Route</h2></div>
+ <div class="hd" style="--c:#34d399"><img src="diego-journey-img/stage2.jpg" alt="Stage 2"><small>Stage 2</small><h2>Stay in Sync En Route</h2></div>
+ <div class="hd" style="--c:#fbbf24"><img src="diego-journey-img/stage3.jpg" alt="Stage 3"><small>Stage 3</small><h2>Deliver at the Doorstep</h2></div>
+ <div class="hd" style="--c:#a78bfa"><img src="diego-journey-img/stage4.jpg" alt="Stage 4"><small>Stage 4</small><h2>Recover and Move On</h2></div>
 </div>
 
 <!-- emotion curve -->
 <div class="g"><div class="lab">Diego's emotion</div>
  <div class="curve"><svg id="emo" viewBox="0 0 1000 190" width="100%"></svg>
- <div class="legend"><span style="color:#f85149">┅ Today (inferred from research)</span><span style="color:#3fb950">━ With Velocity (target)</span><span style="color:#d29922">↑ Pain point addressed (bug fixed)</span></div></div></div>
+ <div class="legend"><span style="color:#f87171">┅ Today (inferred from research)</span><span style="color:#34d399">━ With Velocity (target)</span><span style="color:#fbbf24">↑ Pain point addressed (bug fixed)</span></div></div></div>
 
 <div class="g"><div class="lab">Diego's actions</div>
  <div class="cell">Opens app, taps pinned Start Route <i>→</i> route begins in one tap.</div>
@@ -90,15 +105,15 @@ h1{font-size:19px;margin:0}
  <div class="cell">Offline-first cache, photo retry queue, crash-safe route persistence.</div></div>
 
 <div class="g"><div class="lab">Pain point addressed</div>
- <div class="cell pain">Start Route buried 2–3 levels deep (BUG-2079) <i style="color:#58a6ff">→</i> now pinned on home screen.</div>
- <div class="cell pain">8–15 min reassignment lag (BUG-2044) <i style="color:#3fb950">→</i> delivered in under five seconds.</div>
- <div class="cell pain">Three taps across three screens (BUG-2055) <i style="color:#d29922">→</i> single-tap completion.</div>
- <div class="cell pain">Silent upload failures, blank offline route, crashes (BUG-2061/2050/2031) <i style="color:#a371f7">→</i> nothing lost.</div></div>
+ <div class="cell pain">Start Route buried 2–3 levels deep (BUG-2079) <i style="color:#60a5fa">→</i> now pinned on home screen.</div>
+ <div class="cell pain">8–15 min reassignment lag (BUG-2044) <i style="color:#34d399">→</i> delivered in under five seconds.</div>
+ <div class="cell pain">Three taps across three screens (BUG-2055) <i style="color:#fbbf24">→</i> single-tap completion.</div>
+ <div class="cell pain">Silent upload failures, blank offline route, crashes (BUG-2061/2050/2031) <i style="color:#a78bfa">→</i> nothing lost.</div></div>
 
 <div class="g"><div class="lab">In the first release?</div>
  <div class="cell">No. Wider Velocity vision: P2 (BUG-2079).</div>
  <div class="cell">No. Wider Velocity vision (BUG-2044).</div>
- <div class="cell"><i style="color:#3fb950">Yes.</i> One-Tap Delivered (P1) and its dispatcher side (BUG-2072). Shown in the prototype's "Dispatcher sees" panel.</div>
+ <div class="cell"><i style="color:#34d399">Yes.</i> One-Tap Delivered (P1) and its dispatcher side (BUG-2072). Shown in the prototype's "Dispatcher sees" panel.</div>
  <div class="cell">Partly. Offline queue and proof pending are in the prototype. Pilot gate: BUG-2050, BUG-2031.</div></div>
 
 <div class="adv"><h2>3 competitive advantages over the manual workaround (texting, paper)</h2>
@@ -109,6 +124,8 @@ h1{font-size:19px;margin:0}
 </ol></div>
 <p class="note">Photos are AI-generated for illustration only. Emotion curves are illustrative, based on the research quotes (UXR-01, 02, 03, 07, 11) and the target design. They are not measured data.</p>
 
+</main>
+<footer>Roy Martens &middot; Product Management Foundations &middot; Final Project</footer>
 <script>
 const svg=document.getElementById("emo"),ns="http://www.w3.org/2000/svg";
 const mk=(n,a,t)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;svg.appendChild(e);return e};
@@ -118,22 +135,22 @@ mk("text",{x:6,y:18,fill:"#6e7681","font-size":11},"Delighted");mk("text",{x:6,y
 const smooth=p=>{let d=`M${p[0][0]},${p[0][1]}`;for(let i=1;i<p.length;i++){const[a,b]=[p[i-1],p[i]],m=(a[0]+b[0])/2;d+=` C${m},${a[1]} ${m},${b[1]} ${b[0]},${b[1]}`}return d};
 const cur=[-.2,-.6,-.9,-.7],fut=[.6,.7,.55,.72];
 const cp=cur.map((v,i)=>[xs[i],Y(v)]),fp=fut.map((v,i)=>[xs[i],Y(v)]);
-mk("path",{d:smooth(cp),fill:"none",stroke:"#f85149","stroke-width":3,"stroke-dasharray":"7 6"});
-mk("path",{d:smooth(fp),fill:"none",stroke:"#3fb950","stroke-width":4});
+mk("path",{d:smooth(cp),fill:"none",stroke:"#f87171","stroke-width":3,"stroke-dasharray":"7 6"});
+mk("path",{d:smooth(fp),fill:"none",stroke:"#34d399","stroke-width":4});
 const cl=["Hunting for the button","Driving the wrong way","Soaked, 3 taps, texting","Retaking photos"];
 const fl=["Calm","In control","Relieved","Confident"];
 const ce=["😕","😠","😫","😤"],fe=["🙂","😌","😅","😎"];
 const pains=["BUG-2079 fixed","BUG-2044 fixed","BUG-2055 fixed","BUG-2061/2050/2031 fixed"];
-svg.insertAdjacentHTML("afterbegin",'<defs><marker id="up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#d29922"/></marker></defs>');
+svg.insertAdjacentHTML("afterbegin",'<defs><marker id="up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#fbbf24"/></marker></defs>');
 xs.forEach((x,i)=>{
- mk("line",{x1:x,x2:x,y1:cp[i][1]-8,y2:fp[i][1]+9,stroke:"#d29922","stroke-width":2,"stroke-dasharray":"2 3","marker-end":"url(#up)"});
- mk("text",{x:x-8,y:91,"text-anchor":"end",fill:"#d29922","font-size":10.5,"font-weight":700},pains[i]);
- mk("circle",{cx:x,cy:cp[i][1],r:6,fill:"#f85149"});
- mk("text",{x:x,y:cp[i][1]+(i==2?20:16)+(i==2?2:0),"text-anchor":"middle",fill:"#f85149","font-size":11},cl[i]);
- mk("circle",{cx:x,cy:fp[i][1],r:7,fill:"#3fb950"});
+ mk("line",{x1:x,x2:x,y1:cp[i][1]-8,y2:fp[i][1]+9,stroke:"#fbbf24","stroke-width":2,"stroke-dasharray":"2 3","marker-end":"url(#up)"});
+ mk("text",{x:x-8,y:91,"text-anchor":"end",fill:"#fbbf24","font-size":10.5,"font-weight":700},pains[i]);
+ mk("circle",{cx:x,cy:cp[i][1],r:6,fill:"#f87171"});
+ mk("text",{x:x,y:cp[i][1]+(i==2?20:16)+(i==2?2:0),"text-anchor":"middle",fill:"#f87171","font-size":11},cl[i]);
+ mk("circle",{cx:x,cy:fp[i][1],r:7,fill:"#34d399"});
  mk("text",{x:x,y:fp[i][1]-22,"text-anchor":"middle","font-size":20},fe[i]);
- mk("text",{x:x,y:fp[i][1]-10-14+28,"text-anchor":"middle",fill:"#3fb950","font-size":11,"font-weight":700},"");
- mk("text",{x:x+18,y:fp[i][1]-26,fill:"#3fb950","font-size":11,"font-weight":700},fl[i]);
+ mk("text",{x:x,y:fp[i][1]-10-14+28,"text-anchor":"middle",fill:"#34d399","font-size":11,"font-weight":700},"");
+ mk("text",{x:x+18,y:fp[i][1]-26,fill:"#34d399","font-size":11,"font-weight":700},fl[i]);
 });
 </script>
 </body></html>
