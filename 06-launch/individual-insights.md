@@ -14,9 +14,9 @@ The hardest part was getting oriented. Each exercise meant moving between severa
 
 _A few surprising discoveries or insights you gained from the course overall._
 
-1. **Simplicity is a scope decision, not design polish.** The fix was cutting a three-screen flow to one tap while keeping enterprise depth available but out of the way. Saying no (B2, B5, B7, B8, B10) mattered as much as what I built.
-2. **The edge cases are the product.** Stress-testing the happy path showed what a one-tap flow can hide: the offline stop list is not cached (BUG-2050), a crash loses the route (BUG-2031), and a failed proof upload can sit behind a "Delivered" status. A fast flow that fails silently is worse than a slow one.
-3. **Know what is data and what is assumption.** I kept finding plausible detail I had not verified. The 14.6 min and 31 min figures are coordinator-side, while the persona is a driver. My thresholds (30/10 decision rule, 5 s board update) are proposals until a pilot tests them.
+1. Simplicity is a scope decision, not design polish. The fix was cutting a three-screen flow to one tap while keeping enterprise depth available but out of the way. Saying no (B2, B5, B7, B8, B10) mattered as much as what I built.
+2. The edge cases are the product. Stress-testing the happy path showed what a one-tap flow can hide: the offline stop list is not cached (BUG-2050), a crash loses the route (BUG-2031), and a failed proof upload can sit behind a "Delivered" status. A fast flow that fails silently is worse than a slow one.
+3. Know what is data and what is assumption. I kept finding plausible detail I had not verified, and challenging it paid off. I assumed proof of delivery was part of Diego's flow (compliance), but the research did not show it, so I labelled it an open question and modelled it separately. Likewise, the 14.6 min and 31 min figures are coordinator-side while the persona is a driver, and my thresholds (30/10 decision rule, 5 s board update) are proposals until a pilot tests them.
 
 ## Aha! moment
 
