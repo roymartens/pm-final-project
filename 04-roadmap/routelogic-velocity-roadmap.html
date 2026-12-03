@@ -4,52 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RouteLogic Velocity · Roadmap</title>
-<style>
-  :root{--bg:#f5f6f8;--ink:#14213d;--mute:#5b667a;--line:#e1e5ec;--card:#fff;
-    --qw:#16a34a;--mp:#2563eb;--fi:#d97706;--ts:#dc2626;--en:#7c3aed;}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  header{background:var(--ink);color:#fff;padding:24px 32px}
-  header h1{margin:0;font-size:24px}
-  header h1 span{color:#fbbf24}
-  header p{margin:6px 0 0;color:#cbd5e1;font-size:14px}
-  .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .chip{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px;font-size:12px}
-  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:16px 32px 0}
-  .bar b{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
-  .f{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--ink)}
-  .f.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:16px 32px}
-  @media(max-width:900px){.lanes{grid-template-columns:1fr}}
-  .lane{background:#eceff4;border-radius:12px;padding:14px}
-  .lane h2{margin:0;font-size:15px;letter-spacing:.06em}
-  .lane .sub{font-size:12px;color:var(--mute);margin:2px 0 12px}
-  .lane.now h2{color:#b91c1c}.lane.next h2{color:#b45309}.lane.later h2{color:#475569}
-  .card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:box-shadow .15s,opacity .15s}
-  .card:hover{box-shadow:0 4px 14px rgba(20,33,61,.12)}
-  .card.dim{opacity:.18}
-  .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-  .name{font-weight:600;font-size:14px}
-  .id{color:var(--mute);font-weight:500;margin-right:6px}
-  .badge{font-size:11px;font-weight:600;color:#fff;background:var(--c);border-radius:6px;padding:2px 8px;white-space:nowrap}
-  .card.prop{border-style:dashed;border-left-style:solid;background:#fcfaff}
-  .ptag{font-size:10px;font-weight:700;color:#7c3aed;background:#ede9fe;border-radius:4px;padding:1px 6px;margin-left:4px;text-transform:uppercase;letter-spacing:.04em;vertical-align:middle}
-  .why{font-size:13px;color:var(--mute);margin:8px 0 0;line-height:1.4}
-  .detail{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink)}
-  .card.open .detail{display:block}
-  .scores{display:flex;gap:8px;margin-bottom:6px}
-  .scores span{background:#f1f5f9;border-radius:6px;padding:2px 8px}
-  .cut{margin:0 32px 32px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-  .cut h2{margin:0 0 4px;font-size:15px;color:var(--ts)}
-  .cut .sub{font-size:12px;color:var(--mute);margin-bottom:12px}
-  .cutgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
-  .cut .card{margin:0;border-left-color:var(--c);background:#fafafa}
-  .cut .name{text-decoration:line-through;text-decoration-color:#94a3b8}
-  footer{padding:0 32px 28px;font-size:12px;color:var(--mute)}
+<style>:root{--bg:#07162C;--fg:#ffffff;--muted:rgba(255,255,255,0.72);--line:rgba(255,255,255,0.10);--card:rgba(255,255,255,0.04);--acc:#fbbf24}
+:root{--qw:#34d399;--mp:#60a5fa;--fi:#fbbf24;--ts:#f87171;--en:#a78bfa;--ink:#fff;--mute:rgba(255,255,255,.62)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.55}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,color-mix(in srgb,var(--acc) 14%,transparent) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 90% 90%,rgba(168,139,250,0.08) 0%,transparent 60%);pointer-events:none;z-index:-1}
+header{position:relative;max-width:1280px;margin:0 auto;padding:36px 32px 8px}
+.badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+header h1{margin:0 0 8px;font-size:clamp(28px,3.6vw,40px);font-weight:900;line-height:1.1;background:linear-gradient(135deg,#fff 0%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+header h1 span{color:inherit}
+header p{margin:0;color:var(--muted);font-size:15px;max-width:800px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--muted)}
+.bar,.lanes,.cut,footer{max-width:1280px;margin-left:auto;margin-right:auto;position:relative}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:16px 32px 0}
+.bar b{font-size:11px;font-weight:900;color:var(--acc);text-transform:uppercase;letter-spacing:.14em;margin-right:4px}
+.f{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;cursor:pointer;color:var(--muted)}
+.f.on{background:var(--acc);color:#07162C;border-color:var(--acc)}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:16px 32px}
+@media(max-width:900px){.lanes{grid-template-columns:1fr}}
+.lane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.lane h2{margin:0;font-size:12px;font-weight:900;letter-spacing:.16em}
+.lane .sub{font-size:12px;color:var(--mute);margin:2px 0 12px}
+.lane.now h2{color:#f87171}.lane.next h2{color:#fbbf24}.lane.later h2{color:#94a3b8}
+.card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:box-shadow .15s,opacity .15s,background .15s}
+.card:hover{background:rgba(255,255,255,.09)}
+.card.dim{opacity:.18}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.name{font-weight:700;font-size:14px}
+.id{color:var(--mute);font-weight:500;margin-right:6px}
+.badge.q,.top .badge{font-size:11px;font-weight:800;color:#07162C;background:var(--c);border:0;border-radius:6px;padding:2px 8px;margin:0;letter-spacing:0;text-transform:none;white-space:nowrap}
+.card.prop{border-style:dashed;border-left-style:solid;background:rgba(167,139,250,.08)}
+.ptag{font-size:10px;font-weight:800;color:#a78bfa;background:rgba(167,139,250,.18);border-radius:4px;padding:1px 6px;margin-left:4px;text-transform:uppercase;letter-spacing:.04em;vertical-align:middle}
+.why{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.4}
+.detail{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--fg)}
+.card.open .detail{display:block}
+.scores{display:flex;gap:8px;margin-bottom:6px}
+.scores span{background:rgba(255,255,255,.08);border-radius:6px;padding:2px 8px}
+.cut{margin:0 auto 32px;width:calc(100% - 64px);background:var(--card);border:1px solid rgba(248,113,113,.35);border-radius:14px;padding:18px 20px}
+.cut h2{margin:0 0 4px;font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#f87171}
+.cut .sub{font-size:12px;color:var(--mute);margin-bottom:12px}
+.cutgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.cut .card{margin:0}
+.cut .name{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.4)}
+footer{padding:0 32px 28px;font-size:12px;color:var(--mute)}
+.sitefoot{text-align:center;color:var(--muted);font-size:12px;padding:24px 20px;border-top:1px solid var(--line)}
+
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 24px;background:rgba(7,22,44,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav b{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.nav div{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;padding:5px 14px;border-radius:999px;border:1px solid transparent}
+.nav a:hover{color:#fff;border-color:var(--line)}
+.nav a.cur{color:#07162C;background:var(--acc)}
 </style>
 </head>
 <body>
+<nav class="nav"><b>RouteLogic Velocity</b><div><a href="../07-presentation/final-presentation.html">Deck</a><a href="../02-discovery/diego-future-state-journey.html">Journey</a><a href="../04-roadmap/routelogic-velocity-roadmap.html" class="cur">Roadmap</a><a href="../04-roadmap/one-tap-delivered-prototype.html">Prototype</a></div></nav>
 <header>
+  <div class="badge">Module 4 · Roadmap</div>
   <h1>RouteLogic <span>Velocity</span> · Roadmap</h1>
   <p>Hypothesis: a one-tap "Delivered" flow brings stop completion back into the app. Primary metric: taps and median time to mark a stop delivered (3 screens → 1 tap, −50%).</p>
   <div class="meta">
@@ -72,12 +84,12 @@
 <script>
 const Q={"Quick Win":"var(--qw)","Major Project":"var(--mp)","Fill-In":"var(--fi)","Time Sinker":"var(--ts)","Enabler":"var(--en)"};
 const lanes=[
- {key:"now",title:"NOW",sub:"Pilot · 4 weeks · 3 accounts",items:[
+ {key:"now",title:"NOW",sub:"Pilot · weeks 1–5 · 3 accounts",items:[
   {id:"P1",prop:1,name:"One-Tap Delivered",q:"Quick Win",v:5,e:2,why:"Cuts Diego's three screens to one tap (BUG-2055), the direct driver of the primary metric."},
   {id:"P2",prop:1,name:"Start Route as Primary Action",q:"Quick Win",v:4,e:2,why:"His most-used button (~30×/day) is buried (BUG-2079); surface it and demote unused modules."},
   {id:"P3",prop:1,name:"Baseline Instrumentation + Compliance Discovery",q:"Enabler",v:4,e:1,why:"In-app completion and time-to-deliver have no baseline, and nobody knows where compliance sits in a delivery."}
  ]},
- {key:"next",title:"NEXT",sub:"GA release · weeks 5–8",items:[
+ {key:"next",title:"NEXT",sub:"GA release · weeks 6–9",items:[
   {id:"B6",name:"Driver Alert Notifications",q:"Quick Win",v:3,e:3,why:"Addresses wrong-way driving after reassignments (UXR-02); only works if sync lag is fixed, and compliance-flag alerts stay out."},
   {id:"B3",name:"Shift Handoff Wizard",q:"Fill-In",v:1,e:2,why:"Saves ~6.8 min/day for coordinators; cheap, but it doesn't move the driver metric, so it only ships with spare capacity."}
  ]},
@@ -121,5 +133,6 @@ const bar=document.getElementById("bar");
   bar.appendChild(b);
 });
 </script>
+<div class="sitefoot">Roy Martens &middot; Product Management Foundations &middot; Final Project</div>
 </body>
 </html>
