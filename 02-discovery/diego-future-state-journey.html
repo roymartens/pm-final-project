@@ -72,7 +72,12 @@ h1{font-size:19px;margin:0}
  <div class="cell"><span class="chip">One-tap Delivered</span><span class="chip">Camera</span><span class="chip">Undo toast</span></div>
  <div class="cell"><span class="chip">"Saved, syncing" status</span><span class="chip">Report failed delivery</span></div></div>
 <div class="line">Line of visibility</div>
-<div class="g"><div class="lab">Backstage<br>(dispatcher &amp; ops)</div>
+<div class="g"><div class="lab">Dispatcher today<br>(inferred from research)</div>
+ <div class="cell pain">Asks drivers by text whether they have started.</div>
+ <div class="cell pain">Reassigns, then checks by WhatsApp that the driver saw it (UXR-02).</div>
+ <div class="cell pain">Reads "delivered" texts and updates the board by hand, or doesn't (UXR-01, UXR-09).</div>
+ <div class="cell pain">Calls the driver to chase a missing photo or stop list (UXR-03, UXR-07).</div></div>
+<div class="g"><div class="lab">Dispatcher with Velocity<br>(backstage)</div>
  <div class="cell">Board shows route "Started" instantly. Dispatcher stops asking by text.</div>
  <div class="cell">Dispatcher reassigns and sees an "Acknowledged" receipt. No WhatsApp check.</div>
  <div class="cell">Stop flips to Delivered with photo and timestamp. Board stays trustworthy.</div>
@@ -89,6 +94,12 @@ h1{font-size:19px;margin:0}
  <div class="cell pain">8–15 min reassignment lag (BUG-2044) <i style="color:#3fb950">→</i> delivered in under five seconds.</div>
  <div class="cell pain">Three taps across three screens (BUG-2055) <i style="color:#d29922">→</i> single-tap completion.</div>
  <div class="cell pain">Silent upload failures, blank offline route, crashes (BUG-2061/2050/2031) <i style="color:#a371f7">→</i> nothing lost.</div></div>
+
+<div class="g"><div class="lab">In the first release?</div>
+ <div class="cell">No. Wider Velocity vision: P2 (BUG-2079).</div>
+ <div class="cell">No. Wider Velocity vision (BUG-2044).</div>
+ <div class="cell"><i style="color:#3fb950">Yes.</i> One-Tap Delivered (P1) and its dispatcher side (BUG-2072). Shown in the prototype's "Dispatcher sees" panel.</div>
+ <div class="cell">Partly. Offline queue and proof pending are in the prototype. Pilot gate: BUG-2050, BUG-2031.</div></div>
 
 <div class="adv"><h2>3 competitive advantages over the manual workaround (texting, paper)</h2>
 <ol>
