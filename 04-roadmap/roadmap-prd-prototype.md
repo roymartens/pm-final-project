@@ -12,7 +12,7 @@
 ## Audit, override & decide
 - **Where did you override the AI? (feature + old vs. new score + why):** The AI backlog ranking matched my instincts (B6, B4, B1). The real fix, One-Tap Delivered, was not in the backlog, so I added it to the Now lane.
 - **Did the AI over-value a Sales/Eng request your M2 interviews don’t support?:** No
-- **Did it underweight something your M3 cohort/funnel data strongly supports?:** Yes
+- **Did it underweight something your M3 cohort/funnel data strongly supports?:** Yes. The core frontline action: marking a stop delivered quickly, and Start Route (30 times a day). The M3 data (time lost to workarounds up from ~9 to 31 min, 4 of 5 accounts citing complexity) supports it, but no backlog item covers it, so I added it to the Now lane.
 
 ## Generate your interactive roadmap
 - **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:** One-Tap Delivered (P1), Start Route as primary action (P2), and baseline instrumentation plus compliance discovery (P3).
