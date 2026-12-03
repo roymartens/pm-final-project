@@ -69,6 +69,7 @@
   <div class="row"><span>Simulate sync failure</span><button class="sw" id="swFail" aria-label="Toggle sync failure"></button></div>
   <div class="row"><span>Stop list cached offline (BUG-2050)</span><button class="sw on" id="swCache" aria-label="Toggle cache"></button></div>
   <div class="row"><span>Dispatcher board lag, 20 s (BUG-2072)</span><button class="sw" id="swLag" aria-label="Toggle lag"></button></div>
+  <div class="row"><span>Proof upload fails (BUG-2061)</span><button class="sw" id="swPhoto" aria-label="Toggle photo failure"></button></div>
   <div class="row"><span>App crash (BUG-2031)</span><button class="reset" id="crash">Crash now</button></div>
   <div class="row"><span>Flow under test</span>
     <div class="seg" id="seg"><button data-m="velocity" class="on">One-tap</button><button data-m="current">Current (3 taps)</button></div>
@@ -89,14 +90,14 @@
 const UNDO_MS = 5000, DOUBLE_MS = 1000, SYNC_MS = 1500, RETRY_MS = 3000;
 const STOPS = [
   {addr:"Elm Street 14",parcels:2,eta:"09:12"},
-  {addr:"Harbour Road 7, door B",parcels:1,eta:"09:21"},
+  {addr:"Harbour Road 7, door B",parcels:1,eta:"09:21",proof:true},
   {addr:"Maple Court 3",parcels:3,eta:"09:34"},
-  {addr:"Station Lane 22",parcels:1,eta:"09:41"},
+  {addr:"Station Lane 22",parcels:1,eta:"09:41",proof:true},
   {addr:"Orchard Way 9",parcels:2,eta:"09:55"}
 ];
 const fresh = () => ({
   screen:"route", idx:0, mode:"velocity", step:1, taps:0, openedAt:0, lastTapAt:0,
-  status:STOPS.map(()=> "todo"), online:true, failSync:false, cached:true, lag:false, notice:"",
+  status:STOPS.map(()=> "todo"), online:true, failSync:false, cached:true, lag:false, photoFail:false, notice:"",
   doneIdx:null, sheet:false, kind:"delivered", reason:"", undoDeadline:0, queue:[], log:[], processing:false
 });
 let S = fresh();
@@ -105,7 +106,10 @@ const $ = id => document.getElementById(id);
 function chip(q){
   if(!q) return "";
   const t = q.state==="sent" ? ["sent","Sent to dispatcher"] : q.state==="retry" ? ["retry","Retrying…"] : ["saved","Saved on device"];
-  return `<span class="chip ${t[0]}" id="chip">${t[1]}</span>`;
+  let cls=t[0], txt=t[1];
+  if(q.state==="sent" && q.proof==="pending"){ cls="retry"; txt="Delivered · proof pending upload"; }
+  else if(q.state==="sent" && q.proof==="sent") txt="Sent · proof uploaded";
+  return `<span class="chip ${cls}" id="chip">${txt}</span>`;
 }
 function net(){ return `<span class="net ${S.online?"on":"off"}">${S.online?"● Online":"○ Offline"}</span>`; }
 function header(){ return `<div class="bar"><span>RouteLogic <span class="tag">Prototype data</span></span>${net()}</div>`; }
@@ -138,12 +142,19 @@ function render(){
         <button class="reason" data-r="Access blocked">Access blocked</button>
         <button class="quiet" id="cancelsheet">Cancel</button></div></div>`;
     } else {
-      const labels=["Open delivery form","Confirm parcels","Confirm delivered"];
-      h += `<div class="body"><span class="step">Current flow · step ${S.step} of 3</span>
+      const labels=st.proof?["Open delivery form","Confirm parcels","Take proof photo","Confirm delivered"]:["Open delivery form","Confirm parcels","Confirm delivered"];
+      const N=labels.length;
+      h += `<div class="body"><span class="step">Current flow · step ${S.step} of ${N}</span>
         <h1>${labels[S.step-1]}</h1><div class="sub">${st.addr} · ${st.parcels} parcel${st.parcels>1?"s":""}</div>
         <div class="spacer"></div>
-        <button class="primary" id="stepbtn">${S.step<3?"Continue":"Confirm delivered"}</button></div>`;
+        <button class="primary" id="stepbtn">${S.step<N?(labels[S.step]==="Take proof photo"?"Take photo":"Continue"):"Confirm delivered"}</button></div>`;
     }
+  } else if(S.screen==="proof"){
+    h += `<div class="body"><div class="sub">Stop ${S.idx+1} of ${STOPS.length} · proof required</div>
+      <div class="card"><div class="addr">${st.addr}</div><div class="meta">This stop needs a delivery photo.</div></div>
+      <div class="spacer"></div>
+      <button class="deliver" id="photo">Take photo &amp; deliver</button>
+      <button class="quiet" id="backproof">Back</button></div>`;
   } else if(S.screen==="done"){
     const q = S.queue.find(x=>x.idx===S.doneIdx);
     const nx = STOPS[S.doneIdx+1];
@@ -169,8 +180,10 @@ function render(){
 function bind(){
   const on=(id,fn)=>{const e=$(id); if(e) e.onclick=fn;};
   on("open",()=>{S.notice="";S.screen="stop";S.step=1;S.taps=0;S.openedAt=Date.now();render();});
-  on("deliver",()=>{S.taps++;complete();});
-  on("stepbtn",()=>{S.taps++; if(S.step<3){S.step++;render();} else complete();});
+  on("deliver",()=>{S.taps++; if(STOPS[S.idx].proof){S.screen="proof";render();} else complete();});
+  on("photo",()=>{S.taps++;complete();});
+  on("backproof",()=>{S.taps--;S.screen="stop";render();});
+  on("stepbtn",()=>{S.taps++; const N=STOPS[S.idx].proof?4:3; if(S.step<N){S.step++;render();} else complete();});
   on("cant",()=>{S.sheet=true;render();});
   on("cancelsheet",()=>{S.sheet=false;render();});
   document.querySelectorAll(".reason").forEach(b=>b.onclick=()=>{S.taps++;complete("failed",b.dataset.r);});
@@ -186,8 +199,9 @@ function complete(kind="delivered",reason=""){
   S.status[S.idx] = kind==="failed" ? "failed" : "done"; S.sheet=false; S.kind=kind; S.reason=reason;
   S.doneIdx = S.idx;
   S.undoDeadline = now + UNDO_MS;
-  S.queue.push({idx:S.idx,state:"saved",kind,reason});
-  S.log.push({idx:S.idx,mode:S.mode,kind,taps:S.taps,ms:now-S.openedAt,undone:false});
+  const pr = kind==="delivered" && !!STOPS[S.idx].proof;
+  S.queue.push({idx:S.idx,state:"saved",kind,reason,proof:pr?"pending":"none"});
+  S.log.push({idx:S.idx,mode:S.mode,kind,proof:pr,taps:S.taps,ms:now-S.openedAt,undone:false});
   S.screen = "done";
   render();
   pump();
@@ -235,16 +249,20 @@ setInterval(()=>{
   const t=$("undoTxt"); if(t) t.textContent = Math.ceil(left/1000);
 },100);
 
+setInterval(()=>{
+  S.queue.forEach(q=>{ if(q.proof==="pending" && q.state==="sent" && S.online && !S.photoFail && Date.now()-q.sentAt>=2000) q.proof="sent"; });
+  if(S.screen==="done") render();
+},1000);
 function fmt(ms){ return (ms/1000).toFixed(1)+"s"; }
-function avg(mode){
-  const a=S.log.filter(l=>!l.undone&&l.mode===mode&&l.kind==="delivered"); 
+function avg(mode,proof){
+  const a=S.log.filter(l=>!l.undone&&l.mode===mode&&l.kind==="delivered"&&!!l.proof===proof); 
   return a.length ? a.reduce((s,l)=>s+l.ms,0)/a.length : null;
 }
 function boardHtml(){
   return STOPS.map((st,i)=>{
     const q=S.queue.find(x=>x.idx===i);
     let v="Not started";
-    if(q && q.state==="sent" && (!S.lag || Date.now()-q.sentAt>=20000)) v = q.kind==="failed" ? "Not delivered ("+q.reason+")" : "Delivered";
+    if(q && q.state==="sent" && (!S.lag || Date.now()-q.sentAt>=20000)) v = q.kind==="failed" ? "Not delivered ("+q.reason+")" : q.proof==="pending" ? "Delivered (proof pending)" : "Delivered";
     else if(q) v = i===S.idx||S.status[i]!=="todo" ? "In progress" : "Not started";
     else if(i===S.idx && S.screen!=="complete") v="In progress";
     return `${i+1}. ${st.addr}: <b>${v}</b>`;
@@ -252,6 +270,7 @@ function boardHtml(){
 }
 setInterval(()=>{const b=$("board"); if(b) b.innerHTML=boardHtml();},500);
 function renderPanel(){
+  $("swPhoto").className="sw"+(S.photoFail?" on":"");
   $("swCache").className="sw"+(S.cached?" on":"");
   $("swLag").className="sw"+(S.lag?" on":"");
   $("swNet").className="sw"+(S.online?" on":"");
@@ -259,12 +278,14 @@ function renderPanel(){
   document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.m===S.mode));
   $("log").innerHTML = S.log.map(l=>{
     const q=S.queue.find(x=>x.idx===l.idx);
-    const sync = l.undone ? "undone" : q ? (q.state==="sent"?"sent":q.state==="retry"?"retry":"saved") : "-";
-    return `<tr><td>${l.idx+1}</td><td>${l.kind==="failed"?"✗ not delivered":l.mode==="velocity"?"1-tap":"3-tap"}</td><td>${l.taps}</td><td>${fmt(l.ms)}</td><td>${sync}</td></tr>`;
+    let sync = l.undone ? "undone" : q ? (q.state==="sent"?"sent":q.state==="retry"?"retry":"saved") : "-";
+    if(!l.undone && q && q.proof==="pending") sync += " · proof pending"; else if(!l.undone && q && q.proof==="sent") sync += " · proof ok";
+    return `<tr><td>${l.idx+1}</td><td>${l.kind==="failed"?"✗ not delivered":l.mode==="velocity"?"one-tap":"current"}</td><td>${l.taps}</td><td>${fmt(l.ms)}</td><td>${sync}</td></tr>`;
   }).join("") || `<tr><td colspan="5" style="color:#94a3b8">No completions yet</td></tr>`;
-  const v=avg("velocity"), c=avg("current");
-  let s = `Avg time: one-tap <b>${v==null?"–":fmt(v)}</b> · current <b>${c==null?"–":fmt(c)}</b>`;
-  if(v!=null&&c!=null) s += `<br>Reduction: <b>${Math.round((1-v/c)*100)}%</b> (target ≥ 50%)`;
+  const row=(label,pf)=>{const v=avg("velocity",pf),c=avg("current",pf);
+    let t=`${label}: one-tap <b>${v==null?"–":fmt(v)}</b> · current <b>${c==null?"–":fmt(c)}</b>`;
+    if(v!=null&&c!=null) t+=` · reduction <b>${Math.round((1-v/c)*100)}%</b>`; return t;};
+  let s = row("No proof (stops 1, 3, 5)",false)+"<br>"+row("Proof required (stops 2, 4)",true)+"<br>Target: ≥ 50% reduction, measured separately.";
   $("stats").innerHTML = s;
 }
 
@@ -278,11 +299,12 @@ $("crash").onclick=()=>{
   S.notice = "App restarted. Saved stops recovered.";
   render(); pump();
 };
+$("swPhoto").onclick=()=>{S.photoFail=!S.photoFail; render();};
 $("swNet").onclick=()=>{S.online=!S.online; render(); if(S.online) pump();};
 $("swFail").onclick=()=>{S.failSync=!S.failSync; render(); if(!S.failSync) pump();};
-$("reset").onclick=()=>{const m=S.mode,o=S.online,f=S.failSync;const c=S.cached,l=S.lag;S=fresh();S.mode=m;S.online=o;S.failSync=f;S.cached=c;S.lag=l;render();};
+$("reset").onclick=()=>{const m=S.mode,o=S.online,f=S.failSync;const c=S.cached,l=S.lag,pf=S.photoFail;S=fresh();S.photoFail=pf;S.mode=m;S.online=o;S.failSync=f;S.cached=c;S.lag=l;render();};
 document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{
-  const m=b.dataset.m; const keep=S; S=fresh(); S.mode=m; S.online=keep.online; S.failSync=keep.failSync; S.cached=keep.cached; S.lag=keep.lag;
+  const m=b.dataset.m; const keep=S; S=fresh(); S.mode=m; S.online=keep.online; S.failSync=keep.failSync; S.cached=keep.cached; S.lag=keep.lag; S.photoFail=keep.photoFail;
   S.log=keep.log.filter(l=>!l.undone).map(l=>({...l,idx:-1})); render();
 });
 render();
