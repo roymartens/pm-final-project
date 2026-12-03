@@ -54,10 +54,10 @@
 
   Budget is small: no paid media, only modest in-product and email costs. The figure is not yet confirmed.
 - **Timeline:**
-  - **Weeks 1-4:** pilot with 3 accounts, including the largest. No public announcement. Collect baselines and check the launch gate.
-  - **Week 4:** go/no-go on the launch gate.
-  - **Weeks 5-8:** GA release.
-  - **Weeks 5-6:** awareness push (briefings, in-app card, GIF and huddles, email to ops managers).
+  - **Weeks 1-5:** pilot with 3 accounts, including the largest: 1 baseline week plus the 4-week test (see the experimentation plan). No public announcement. Collect baselines and check the launch gate.
+  - **Week 5:** go/no-go on the launch gate.
+  - **Weeks 6-9:** GA release.
+  - **Weeks 6-7:** awareness push (briefings, in-app card, GIF and huddles, email to ops managers).
   - **Day 7 and day 14 after GA:** metric checks.
 
 ## Success Metrics
