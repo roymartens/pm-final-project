@@ -41,3 +41,11 @@ We first treated proof as optional. Nothing in the data says so (BUG-2061, UXR-0
 - Thresholds (72 pt, 200 ms, 5 s, 1 s) are my proposals, not validated values.
 - There is no baseline yet for time to mark delivered; it needs instrumenting in the pilot.
 - The "current flow" in the prototype is illustrative: the real three screens are unknown.
+
+## Dispatcher side (added after the story review)
+
+The problem starts with the dispatcher's blind spot (Module 1), and One-Tap Delivered is how it gets fixed at the source. The prototype's "Dispatcher sees" panel shows the effect: a delivered stop appears on the board once synced, "Delivered (proof pending)" while the photo uploads, and stays "In progress" for 20 s when the lag toggle (BUG-2072) is on.
+
+- **Success for the dispatcher:** the board shows Delivered within 5 s of sync, and confirmation texts, calls or WhatsApp messages per route fall. Both baselines must be instrumented in the pilot.
+- **Dependency:** if the board lags 20 to 60 min (BUG-2072), dispatchers won't see the benefit and may keep texting, so the pilot gate includes board freshness.
+- **Not in this scope:** reassignment delay (BUG-2044) and other dispatcher actions. The one-tap feature gives the dispatcher live status, not new dispatch tools.
