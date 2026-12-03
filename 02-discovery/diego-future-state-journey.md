@@ -62,3 +62,16 @@ Illustrative, based on the research quotes (UXR-01, 02, 03, 07, 11) and the targ
 1. One tap updates driver, board and record → no double entry.
 2. Photo and timestamp attach automatically → audit-ready proof a text can't give.
 3. Dispatcher sees completion in seconds → no human relay, no stale board.
+
+## The dispatcher's mirror journey
+
+Diego is the source of the data, and the dispatcher is who suffers when it is missing. The "Backstage" lines above show the dispatcher's side. In short:
+
+| Stage | Dispatcher today (inferred from research) | With Velocity (target) | Evidence |
+|---|---|---|---|
+| 1. Start the Route | Asks drivers by text whether they have started | Board shows "Started" | BUG-2079 (P2, not in the first release) |
+| 2. Stay in Sync En Route | Reassigns, then checks by WhatsApp that the driver saw it | Acknowledged receipt, no check needed | UXR-02, BUG-2044 (not in the first release) |
+| 3. Deliver at the Doorstep | Reads "delivered" texts and updates the board by hand, or doesn't | Stop flips to Delivered with photo and time | UXR-01, UXR-09, BUG-2072 (first release) |
+| 4. Recover and Move On | Calls the driver to chase a missing photo or stop list | Sees "pending upload", then the proof arrives | UXR-03, UXR-07, BUG-2061 |
+
+**Scope note:** the first release (One-Tap Delivered, P1) covers stage 3 and its dispatcher side. Stages 1, 2 and 4 are the wider Velocity vision, tied to P2 and later items (BUG-2079, BUG-2044, BUG-2061/2050/2031), and are not promised by the pilot. The prototype's "Dispatcher sees" panel demonstrates stage 3 from the dispatcher's view.
