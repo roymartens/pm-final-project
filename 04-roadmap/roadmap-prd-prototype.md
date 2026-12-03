@@ -10,7 +10,7 @@
 - **My instinctive “quick wins” before touching the AI (2 to 3 feature IDs + why):** One-Click Compliance Checklist, Smart Daily Report Auto-Fill, Driver Alert Notifications
 
 ## Audit, override & decide
-- **Where did you override the AI? (feature + old vs. new score + why):** AI outcome in line with my suggestions (B6, B4, B1)
+- **Where did you override the AI? (feature + old vs. new score + why):** The AI backlog ranking matched my instincts (B6, B4, B1). The real fix, One-Tap Delivered, was not in the backlog, so I added it to the Now lane.
 - **Did the AI over-value a Sales/Eng request your M2 interviews don’t support?:** No
 - **Did it underweight something your M3 cohort/funnel data strongly supports?:** Yes
 
@@ -19,7 +19,6 @@
 
 These three are my additions based on the primary metric, not backlog items. P1 is the feature scoped in the PRD. Its dispatcher side (the board showing Delivered quickly) is modelled in the prototype's "Dispatcher sees" panel.
 - **What I cut, and the “no” I’m protecting the scope from:** B2, B8, B7, B5 and B10.
-- **Prototype link:** https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/one-tap-delivered-prototype.html (playable preview: https://htmlpreview.github.io/?https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/one-tap-delivered-prototype.html). PRD responses: `prd-and-prototype.md`.
-- **Prototype/roadmap screenshot link (paste into your deliverables):** https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/routelogic-velocity-roadmap.html
-
-https://htmlpreview.github.io/?https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/routelogic-velocity-roadmap.html
+- **Prototype link:** https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/one-tap-delivered-prototype.html (playable preview: https://htmlpreview.github.io/?https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/one-tap-delivered-prototype.html). 
+- **PRD:** https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/prd-and-prototype.md
+- **Interactive roadmap (screenshot link):** https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/routelogic-velocity-roadmap.html (playable preview: https://htmlpreview.github.io/?https://github.com/roymartens/pm-final-project/blob/main/04-roadmap/routelogic-velocity-roadmap.html)
