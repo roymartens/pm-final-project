@@ -10,14 +10,14 @@
 - **Phone calls to the office** to read out stops after a crash (UXR-03).
 - **Repeated photo retakes**, because upload fails silently (UXR-07).
 - **The process, the 3 to 5 manual steps the user takes to get the job done:** 1. Arrives at the doorstep, package in one hand, in the rain.
-2. Hands the package over and takes a photo as proof.
+2. Hands the package over and, on stops that require proof, takes a photo (to validate: which stops require proof, and how it fits the three screens).
 3. Sees that RouteLogic needs 3 taps across 3 screens to mark the stop delivered (BUG-2055).
 4. Skips it and texts the dispatcher: "delivered."
 5. Moves on to the next stop, possibly still needing to find the buried "Start Route" (BUG-2079).
 6. The dispatcher reads the text and updates the board by hand, or doesn't.
 - **Core frustration, the exact moment the process feels most “broken”:** - **Double entry.** Typing a text with one hand takes as long as the 3 taps. The dispatcher then re-keys the information.
 - **The record is wrong.** RouteLogic still says "in progress", so the system of record lags reality. That is the "in progress for an hour" problem (UXR-09).
-- **The proof goes missing.** Photo and timestamp don't attach to the stop, which hurts compliance and disputes.
+- **The proof may go missing (to validate).** If the photo and timestamp don't attach to the stop, that hurts compliance and disputes. The research shows silent upload failures (UXR-07) but not yet how often proof is lost.
 - **It scales badly.** Dozens of stops per driver, multiplied across a fleet, turns one dispatcher into a human relay.
 - **Safety and focus.** Typing in the rain with a package in hand is slower and riskier than one tap.
 
